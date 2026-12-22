@@ -13,7 +13,7 @@
       --brand: #16624f;
       --brand-strong: #0f4d3e;
       --brand-soft: #e7f1ee;
-      --bg: #f5f7f6;
+      --bg: #f5f5f2;
       --surface: #ffffff;
       --surface-muted: #f8faf9;
       --text: #17201d;
@@ -29,8 +29,8 @@
       --line-strong: #b8c4bf;
       --focus: #4d8bc7;
       --header-height: 66px;
-      --radius: 18px;
-      --radius-sm: 12px;
+      --radius: 10px;
+      --radius-sm: 7px;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text);
       background: var(--bg);
@@ -42,7 +42,7 @@
     button, input, textarea { font: inherit; }
     button { cursor: pointer; }
     button:disabled { cursor: not-allowed; opacity: .5; }
-    :focus-visible { outline: 3px solid rgba(22, 98, 79, .28); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
@@ -74,14 +74,9 @@
     .brand-copy { min-width: 0; }
     .brand-name { display: flex; align-items: center;
       margin: 0; font-size: 17px; line-height: 1.2; letter-spacing: .01em;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700;
     }
     #brandName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .version-badge { flex-shrink: 0;
-      display: inline-flex; align-items: center; margin-left: 7px; padding: 1px 6px;
-      border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
-      background: var(--surface-muted); font-size: 11px; font-weight: 650; vertical-align: 2px;
-    }
     .brand-meta {
       margin: 2px 0 0; color: var(--muted); font-size: 12px; white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis;
@@ -92,6 +87,7 @@
       color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: .02em;
       cursor: pointer; transition: color .16s ease, opacity .16s ease;
     }
+    .language-button, .header-icon-button, .dialog-close { min-height: 44px; min-width: 44px; }
     .language-button:hover { color: var(--text); }
     .language-button:active { opacity: .65; }
     .icon-button {
@@ -112,13 +108,8 @@
     .header-icon-button:hover { border-color: transparent; background: transparent; color: var(--text); }
     .header-icon-button:active { transform: none; opacity: .65; }
     .header-icon-button svg { width: 20px; height: 20px; }
-    .main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 70px; }
-    .hero {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
-      margin-bottom: 22px;
-    }
-    .hero h2 { margin: 0; font-size: clamp(25px, 4vw, 38px); letter-spacing: -.03em; line-height: 1.15; }
-    .hero p { margin: 10px 0 0; max-width: 760px; color: var(--muted); line-height: 1.7; }
+    .main { max-width: 1180px; margin: 0 auto; padding: 18px 20px 48px; }
+    .board-tools { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
     .local-badge {
       flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
       margin-top: 3px; padding: 7px 0; border: 0; border-radius: 0;
@@ -126,19 +117,10 @@
       white-space: nowrap;
     }
     .local-badge svg { width: 15px; height: 15px; }
-    .version-note {
-      margin-bottom: 20px; display: flex; align-items: flex-start; gap: 10px;
-      border: 1px solid #ecd8a4; background: var(--warning-soft); color: #5f460e;
-      border-radius: var(--radius-sm); padding: 12px 14px; line-height: 1.55; font-size: 13px;
-    }
-    .version-note svg { width: 19px; height: 19px; flex: 0 0 auto; margin-top: 1px; }
-    .operation-nav {
-      margin-bottom: 18px; padding: 9px;
-      display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 8px;
-    }
+    .operation-nav { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 3px; }
     .operation-nav a {
       min-width: 0; min-height: 46px; padding: 8px 9px;
-      border-radius: 11px; color: var(--text); text-decoration: none;
+      border-radius: 6px; color: var(--text); text-decoration: none;
       display: flex; align-items: center; justify-content: center; gap: 7px;
       font-size: 12px; font-weight: 800; text-align: center; line-height: 1.25;
       overflow-wrap: anywhere;
@@ -148,41 +130,25 @@
     #boardSection, #checkoutSection, #returnSection, #historySection, #managementSection, #dataSection {
       scroll-margin-top: calc(var(--header-height) + 14px);
     }
-    .shell {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius); box-shadow: var(--shadow);
-    }
+    .shell { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
     .board-shell { padding: 20px; margin-bottom: 18px; }
-    .board-top {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: end;
-    }
+    .board-top { display: grid; grid-template-columns: minmax(200px,.86fr) minmax(0,1.14fr); align-items: center; gap: clamp(18px,4vw,60px); }
     .field { display: grid; gap: 7px; min-width: 0; }
     .field-label { font-size: 13px; font-weight: 750; }
     .field-hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
     .input, .textarea {
-      width: 100%; border: 1px solid #bdc9c5; border-radius: 11px;
+      width: 100%; border: 1px solid #bdc9c5; border-radius: 7px;
       background: #fff; color: var(--text); padding: 11px 12px;
       min-height: 44px;
     }
     .textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
     .input:hover, .textarea:hover { border-color: #94aaa2; }
     .input:focus, .textarea:focus { border-color: var(--brand); }
-    .status-chip {
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-      border-radius: 999px; background: var(--brand-soft); color: var(--brand-strong);
-      padding: 7px 10px; font-size: 12px; font-weight: 800;
-    }
-    .summary-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px;
-      margin-top: 18px;
-    }
-    .summary-card {
-      border: 1px solid var(--line); background: var(--surface-muted);
-      border-radius: 14px; padding: 14px;
-    }
-    .summary-value { display: block; font-size: 28px; font-weight: 850; color: var(--brand-strong); line-height: 1; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+    .summary-card { min-width: 0; padding: 4px 0; }
+    .summary-value { display: block; font-size: clamp(22px,2.2vw,29px); line-height: 1.15; font-weight: 700; color: var(--brand-strong); font-variant-numeric: tabular-nums; }
     .summary-label { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; font-weight: 700; }
-    .summary-card.outstanding.has-outstanding { border-color: #e6ca8e; background: var(--warning-soft); }
+    .summary-card.outstanding.has-outstanding { color: var(--warning); }
     .summary-card.outstanding.has-outstanding .summary-value { color: var(--warning); }
     .outstanding-board { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
     .outstanding-board-head {
@@ -191,13 +157,8 @@
     .outstanding-board-head h3 { margin: 0; font-size: 18px; }
     .outstanding-board-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
     .outstanding-list { display: grid; gap: 12px; }
-    .outstanding-group {
-      min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-muted); overflow: hidden;
-    }
-    .outstanding-group-head {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-      padding: 13px 14px; border-bottom: 1px solid var(--line); background: var(--surface);
-    }
+    .outstanding-group { min-width: 0; border-top: 1px solid var(--line); }
+    .outstanding-group-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: var(--surface-muted); }
     .outstanding-group-title { min-width: 0; }
     .outstanding-group-title strong { display: block; font-size: 16px; overflow-wrap: anywhere; }
     .outstanding-group-title span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
@@ -211,36 +172,27 @@
     .outstanding-item-name { display: block; font-weight: 800; overflow-wrap: anywhere; }
     .outstanding-item-meta { display: flex; flex-wrap: wrap; gap: 4px 9px; margin-top: 4px; color: var(--muted); font-size: 11px; }
     .outstanding-item-time { flex: 0 0 auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
-    .outstanding-actions {
-      display: flex; flex-wrap: wrap; gap: 9px; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--surface);
-    }
-    .board-complete {
-      display: grid; place-items: center; min-height: 190px; padding: 24px 18px;
-      border: 1px solid #bdd7cf; border-radius: 14px; background: var(--brand-soft); text-align: center;
-    }
-    .board-complete svg { width: 42px; height: 42px; color: var(--brand); }
-    .board-complete strong { display: block; margin-top: 10px; color: var(--brand-strong); font-size: 18px; }
-    .board-complete p { margin: 6px 0 0; color: #45665d; font-size: 13px; line-height: 1.55; }
-    .board-complete .button { margin-top: 14px; }
+    .outstanding-actions { display: flex; flex-wrap: wrap; gap: 9px; padding: 8px 14px 4px; }
+    .board-complete { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 16px; align-items: center; padding: 16px 0 2px; border-top: 1px solid var(--line); }
+    .board-complete strong { grid-column: 1; font-weight: 650; font-size: 16px; }
+    .board-complete p { grid-column: 1; margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .board-complete .button { grid-column: 2; grid-row: 1 / 3; }
     .workspace-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
     .panel { min-width: 0; overflow: hidden; }
     .panel-head {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
       padding: 18px 18px 14px; border-bottom: 1px solid var(--line);
     }
+    .panel-tally { display: inline-flex; align-items: baseline; gap: .4em; font-size: 12px; color: var(--muted); }
     .panel-head h3 { margin: 0; font-size: 18px; }
     .panel-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
-    .count-badge {
-      flex: 0 0 auto; min-width: 34px; height: 30px; padding: 0 10px;
-      display: inline-grid; place-items: center; border-radius: 999px;
-      background: var(--brand-soft); color: var(--brand-strong); font-size: 12px; font-weight: 800;
-    }
+    .count-badge { flex: 0 0 auto; min-width: 22px; text-align: center; color: var(--muted); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
     .panel-body { padding: 18px; }
     .form-grid { display: grid; gap: 12px; }
     .form-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
     .button-row { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
     .button {
-      min-height: 44px; border: 1px solid #b8c6c1; border-radius: 11px;
+      min-height: 44px; border: 1px solid #b8c6c1; border-radius: 7px;
       background: #fff; color: var(--text); padding: 9px 14px; font-weight: 750;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
@@ -250,17 +202,14 @@
     .button.primary:hover { background: var(--brand-strong); border-color: var(--brand-strong); }
     .button.small { min-height: 38px; padding: 7px 10px; font-size: 13px; }
     .list-divider { height: 1px; background: var(--line); margin: 18px 0; }
-    .list { display: grid; gap: 10px; }
-    .empty-state {
-      border: 1px dashed #b9c8c3; background: var(--surface-muted);
-      border-radius: 14px; padding: 20px; text-align: center;
-    }
+    .list { display: grid; }
+    .empty-state { border-radius: 6px; background: var(--surface-muted); padding: 16px; text-align: center; }
     .empty-state svg { width: 34px; height: 34px; color: var(--brand); margin-bottom: 8px; }
     .empty-state strong { display: block; font-size: 15px; }
     .empty-state p { margin: 7px auto 0; max-width: 360px; color: var(--muted); font-size: 13px; line-height: 1.55; }
     .record {
-      min-width: 0; border: 1px solid var(--line); border-radius: 14px;
-      padding: 13px; display: grid; grid-template-columns: minmax(0,1fr) auto;
+      min-width: 0; border-top: 1px solid var(--line);
+      padding: 13px 2px; display: grid; grid-template-columns: minmax(0,1fr) auto;
       gap: 12px; align-items: center; background: #fff;
     }
     .record-main { min-width: 0; }
@@ -278,7 +227,7 @@
     .record-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
     .item-create-section { display: grid; gap: 12px; }
     .batch-create {
-      border: 1px solid var(--line); border-radius: 13px; background: var(--surface-muted); overflow: hidden;
+      border: 1px solid var(--line); border-radius: 7px; background: var(--surface-muted); overflow: hidden;
     }
     .batch-create summary {
       min-height: 46px; padding: 11px 13px; cursor: pointer; list-style: none;
@@ -293,7 +242,7 @@
     .batch-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
     .batch-number-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
     .batch-preview {
-      min-width: 0; padding: 11px 12px; border: 1px dashed #aebfba; border-radius: 11px;
+      min-width: 0; padding: 11px 12px; border: 1px dashed #aebfba; border-radius: 7px;
       background: #fff; color: #43534d; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere;
     }
     .batch-preview strong { color: var(--text); }
@@ -305,7 +254,7 @@
       display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 10px 0 0;
       color: var(--muted); font-size: 12px;
     }
-    .record.archived { background: #f7f8f8; border-style: dashed; }
+    .record.archived { background: var(--surface-muted); }
     .record.archived .record-title { color: #54615c; }
     .record-status.archived { background: #eef0ef; color: #606b67; }
     .record-status.archived::before { background: #8b9692; }
@@ -319,7 +268,7 @@
     .checkout-column { min-width: 0; display: grid; align-content: start; gap: 12px; }
     .suggestion-list { display: grid; gap: 7px; max-height: 220px; overflow: auto; }
     .suggestion-button {
-      width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 11px;
+      width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 7px;
       background: var(--surface-muted); color: var(--text); padding: 9px 11px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
     }
@@ -329,7 +278,7 @@
     .suggestion-button.new-entry { border-style: dashed; color: var(--brand-strong); background: var(--brand-soft); }
     .selected-borrower {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      border: 1px solid #bdd7cf; border-radius: 12px; background: var(--brand-soft); padding: 10px 12px;
+      border: 1px solid #bdd7cf; border-radius: 7px; background: var(--brand-soft); padding: 10px 12px;
     }
     .selected-borrower[hidden] { display: none; }
     .selected-borrower-copy { min-width: 0; }
@@ -345,7 +294,7 @@
     .checkout-item-list { display: grid; gap: 8px; max-height: 330px; overflow: auto; padding-right: 2px; }
     .checkout-choice {
       display: grid; grid-template-columns: auto minmax(0,1fr); gap: 11px; align-items: start;
-      min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 11px 12px; cursor: pointer;
+      min-width: 0; border: 1px solid var(--line); border-radius: 7px; background: #fff; padding: 11px 12px; cursor: pointer;
     }
     .checkout-choice:hover { border-color: #9fb2ab; background: #fbfcfb; }
     .checkout-choice:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
@@ -353,7 +302,7 @@
     .checkout-choice-copy { min-width: 0; }
     .checkout-choice-title { display: block; font-weight: 800; overflow-wrap: anywhere; }
     .checkout-choice-meta { display: flex; flex-wrap: wrap; gap: 4px 9px; margin-top: 4px; color: var(--muted); font-size: 11px; }
-    .checkout-empty { border: 1px dashed #b9c8c3; border-radius: 12px; background: var(--surface-muted); padding: 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .checkout-empty { background: var(--surface-muted); padding: 13px; color: var(--muted); font-size: 13px; line-height: 1.55; }
     .checkout-footer {
       margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -368,7 +317,7 @@
     .return-borrower-list { display: grid; gap: 8px; max-height: 330px; overflow: auto; }
     .return-borrower-button {
       width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line);
-      border-radius: 12px; background: var(--surface); color: var(--text);
+      border-radius: 7px; background: var(--surface); color: var(--text);
       display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left;
     }
     .return-borrower-button:hover { border-color: var(--line-strong); background: var(--surface-hover); }
@@ -379,7 +328,7 @@
       background: var(--surface-muted); color: var(--muted); font-size: 11px; font-weight: 800; text-align: center;
     }
     .return-borrower-button.active span { background: #fff; color: var(--brand-strong); }
-    .return-detail { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-muted); padding: 14px; }
+    .return-detail { min-width: 0; border-radius: 6px; background: var(--surface-muted); padding: 14px; }
     .return-detail-head {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
       padding-bottom: 12px; border-bottom: 1px solid var(--line);
@@ -391,7 +340,7 @@
     .return-list { display: grid; gap: 8px; margin-top: 12px; }
     .return-item {
       display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center;
-      padding: 10px 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface);
+      padding: 10px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface);
     }
     .return-item.selectable { grid-template-columns: auto minmax(0,1fr); cursor: pointer; }
     .return-item.selectable:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
@@ -411,13 +360,13 @@
     }
     .history-search { min-width: 0; }
     .history-select {
-      min-height: 44px; border: 1px solid #bdc9c5; border-radius: 11px;
+      min-height: 44px; border: 1px solid #bdc9c5; border-radius: 7px;
       background: #fff; color: var(--text); padding: 9px 34px 9px 11px;
     }
-    .history-list { display: grid; gap: 9px; }
+    .history-list { display: grid; }
     .history-row {
       min-width: 0; display: grid; grid-template-columns: 86px minmax(0,1fr) auto; gap: 12px; align-items: start;
-      padding: 12px 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface);
+      padding: 12px 2px; border-top: 1px solid var(--line); background: var(--surface);
     }
     .history-time { color: var(--muted); font-size: 11px; line-height: 1.45; white-space: nowrap; }
     .history-main { min-width: 0; }
@@ -433,15 +382,12 @@
     .history-badge.undo { border-color: #c7dcd5; background: var(--brand-soft); color: var(--brand-strong); }
     .history-badge.undone { border-color: #e4d4ad; background: var(--warning-soft); color: var(--warning); }
     .history-actions { display: flex; align-items: center; justify-content: flex-end; min-width: 92px; }
-    .history-empty {
-      padding: 22px 16px; border: 1px dashed #b9c8c3; border-radius: 13px;
-      background: var(--surface-muted); color: var(--muted); text-align: center; font-size: 13px; line-height: 1.55;
-    }
+    .history-empty { padding: 15px; background: var(--surface-muted); color: var(--muted); font-size: 13px; line-height: 1.55; }
     .data-shell { margin-top: 18px; overflow: hidden; }
     .data-body { padding: 18px; display: grid; gap: 16px; }
     .storage-status {
       display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px 12px; align-items: start;
-      padding: 13px 14px; border: 1px solid #bdd7cf; border-radius: 13px; background: var(--brand-soft);
+      padding: 13px 14px; border: 1px solid #bdd7cf; border-radius: 7px; background: var(--brand-soft);
     }
     .storage-status.error { border-color: #e1c79d; background: var(--warning-soft); }
     .storage-status-dot {
@@ -462,27 +408,35 @@
     .button.danger { color: #8a3b32; border-color: #dcb8b3; background: #fffafa; }
     .button.danger:hover { border-color: #c98d85; background: #fff4f2; }
     .data-note {
-      margin: 0; padding: 11px 12px; border-radius: 11px; background: var(--surface-muted);
+      margin: 0; padding: 11px 12px; border-radius: 7px; background: var(--surface-muted);
       color: var(--muted); font-size: 12px; line-height: 1.6;
     }
+    .replacement-error { margin: 0; color: var(--danger); font-size: 13px; }
     .data-file-name { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
-    .build-details { margin-top: 18px; }
-    details.shell { padding: 0; }
-    details summary {
-      cursor: pointer; list-style: none; padding: 15px 18px; font-weight: 800;
-    }
-    details summary::-webkit-details-marker { display: none; }
-    .build-grid {
-      border-top: 1px solid var(--line); padding: 14px 18px 18px;
-      display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px;
-    }
-    .build-item { min-width: 0; padding: 10px; border-radius: 10px; background: var(--surface-muted); }
-    .build-item span { display: block; color: var(--muted); font-size: 11px; }
-    .build-item strong { display: block; margin-top: 4px; overflow-wrap: anywhere; font-size: 13px; }
-    footer {
-      max-width: 1180px; margin: 0 auto; padding: 0 20px 32px;
-      color: var(--muted); font-size: 12px; text-align: left;
-    }
+    .build-details { border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--brand); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--brand); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums; }
+    .about-row dd#builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--brand);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+    footer { width:min(1180px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 32px;color:var(--muted);font-size:12px; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
     dialog {
       width: min(560px, calc(100vw - 28px)); max-height: min(760px, calc(100dvh - 28px));
       padding: 0; border: 1px solid var(--line); border-radius: 18px;
@@ -535,25 +489,26 @@
       .header-inner { padding: 9px 14px; }
       .brand-mark { width: 38px; height: 38px; }
       .brand-meta { display: none; }
-      .header-actions { gap: 10px; }
-      .main { padding: 22px 14px 56px; }
-      .hero { display: grid; gap: 13px; }
-      .local-badge { justify-self: start; }
+      .header-actions { gap: 2px; }
+      .main { padding: 12px 14px 36px; }
+      .local-badge { display: none; }
+      .board-complete { display: block; }
+      .board-complete .button { margin-top: 12px; }
       .board-shell { padding: 16px; }
       .summary-grid { gap: 8px; }
-      .summary-card { padding: 12px 10px; }
+      .summary-card { padding: 3px 0; }
       .summary-value { font-size: 24px; }
       .outstanding-board-head { display: block; }
       .outstanding-item { grid-template-columns: 1fr; }
       .outstanding-item-time { white-space: normal; }
-      .outstanding-actions .button { flex: 1 1 100%; }
+      .outstanding-actions .button { flex: 1 1 auto; }
       .panel-head, .panel-body, .checkout-body, .return-body, .history-body, .data-body { padding-left: 15px; padding-right: 15px; }
       .checkout-grid, .return-grid { grid-template-columns: 1fr; }
       .checkout-footer { align-items: stretch; flex-direction: column; }
       .checkout-footer .button { width: 100%; }
       .form-row, .batch-grid, .batch-number-grid, .item-management-tools { grid-template-columns: 1fr; }
       .record { grid-template-columns: 1fr; align-items: start; }
-      .record-actions .button { width: 100%; }
+      .record-actions { justify-content: flex-start; }
       .button.small { min-height: 44px; }
       .data-actions, .csv-actions { display: grid; grid-template-columns: 1fr; }
       .data-actions .button, .csv-actions .button { width: 100%; }
@@ -562,7 +517,7 @@
       .history-row { grid-template-columns: 1fr; gap: 7px; }
       .history-time { white-space: normal; }
       .history-actions { min-width: 0; justify-content: flex-start; }
-      .build-grid { grid-template-columns: 1fr; }
+
       dialog {
         width: 100vw; max-width: none; max-height: min(90dvh, 760px);
         margin: auto 0 0; border-radius: 18px 18px 0 0; border-bottom: 0;
@@ -571,20 +526,21 @@
       .dialog-actions { padding-bottom: max(13px, env(safe-area-inset-bottom)); }
     }
     @media (max-width: 380px) {
-      .operation-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .summary-grid { grid-template-columns: 1fr; }
-      .summary-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-      .summary-label { margin-top: 0; }
-      .brand-name { font-size: 15px; }
+      .operation-nav a { gap: 5px; padding-inline: 3px; }
+      .summary-label { font-size: 11px; }
+      .brand-name { font-size: 16px; }
+    }
+    /* Keep the six links and touch targets; save vertical space on short phones in landscape. */
+    @media (orientation: landscape) and (pointer: coarse) and (max-height: 500px) and (max-width: 960px) {
+      :root { --header-height: 52px; }
+      .header-inner { padding-block: 4px; }
+      .brand-meta, .local-badge, body > footer { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
-  
+
     @media (max-width: 620px) { body > footer { display: none; } }
-#helpDialog .help-build { margin-top: 18px; color: var(--muted); font-size: 11px; box-shadow: none; }
-#helpDialog .help-build summary { font: inherit; }
-#helpDialog .help-build .build-item strong { font-size: 11px; font-weight: 400; }
 </style>
 </head>
 <body>
@@ -595,8 +551,8 @@
           <img id="appBrandIcon" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSI5NC4xMDE1NiA5NC4xMDE1NiA5MDYuNzk2ODggOTA2Ljc5Njg4IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+PHJlY3QgeD0iOTUiIHk9Ijk1IiB3aWR0aD0iOTA1IiBoZWlnaHQ9IjkwNSIgcng9IjIyNi4yNSIgZmlsbD0iIzE2NjI0ZiIvPjxnIGZpbGw9IiNmY2ZjZmMiPjxwYXRoIGQ9Ik0zMDIgMzA2aC0zMmMtMjkgMC00NCAxNS00NCA0NHY0MTNjMCAyOSAxNSA0MyA0NCA0M2gyNjV2LTQ3SDI3MWMtMTUgMC0yMy03LTIzLTIyVjM1MmMwLTE1IDctMjIgMjItMjJoMzJ6Ii8+PHBhdGggZD0ibTU3OCAyODNoMzFjNDUgMCA2NyAyMyA2NyA2OHY0NmMtMTcgOC0zMiAyMC00NCAzNHYtNzhjMC0xNi03LTIzLTIzLTIzaC0zMXoiLz48cGF0aCBkPSJNMzgxIDI1N2M4LTMzIDI5LTUwIDU5LTUwczUxIDE3IDYwIDUwaDM0YzE2IDAgMjQgOCAyNCAyNHY0MGMwIDE2LTggMjQtMjQgMjRIMzQ2Yy0xNiAwLTI0LTgtMjQtMjR2LTQwYzAtMTYgOC0yNCAyNC0yNHoiLz48Y2lyY2xlIGN4PSI0NDAiIGN5PSIyNjUiIHI9IjI0IiBmaWxsPSIjMTY2MjRmIi8+PGNpcmNsZSBjeD0iMzI2IiBjeT0iNDMwIiByPSI0MCIvPjxyZWN0IHg9IjM5NSIgeT0iNDExIiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjM4IiByeD0iMTkiLz48Y2lyY2xlIGN4PSIzMjYiIGN5PSI1NDkiIHI9IjQwIi8+PHJlY3QgeD0iMzk1IiB5PSI1MzEiIHdpZHRoPSIxOTYiIGhlaWdodD0iMzYiIHJ4PSIxOCIvPjxjaXJjbGUgY3g9IjMyNiIgY3k9IjY3MiIgcj0iNDQiLz48Y2lyY2xlIGN4PSIzMjYiIGN5PSI2NzIiIHI9IjI3IiBmaWxsPSIjMTY2MjRmIi8+PHJlY3QgeD0iMzk1IiB5PSI2NTMiIHdpZHRoPSIxNTAiIGhlaWdodD0iMzYiIHJ4PSIxOCIvPjxwYXRoIGQ9Im02NDcgNTMyYy0xMyAwLTIyLTExLTIyLTI3IDAtNjIgNTItMTA1IDEyNS0xMDVoMzB2LTIzYzAtMTMgMTQtMTggMjMtOWw0NCA0MmM3IDcgNyAxNSAwIDIybC00NCA0MmMtOSA5LTIzIDQtMjMtOXYtMThoLTI4Yy02MSAwLTEwMCAyNy0xMDAgNzEgMCA4LTEgMTQtNSAxNHoiLz48cGF0aCBkPSJtODQ5IDQ3OWMxMyAwIDIzIDExIDIzIDI4IDAgNTUtNDAgOTItOTkgOTJoLTUwdjE4YzAgMTMtMTQgMTgtMjMgOWwtNDQtNDFjLTctNy03LTE1IDAtMjJsNDQtNDBjOS05IDIzLTQgMjMgOXYxOWg1MWM0NSAwIDc0LTIwIDc0LTUzIDAtMTEgMC0xOSAxLTE5eiIvPjxwYXRoIGQ9Im02NTIgNjg2di0xM2MwLTIzIDEyLTM0IDM1LTM0aDc3YzIzIDAgMzUgMTEgMzUgMzR2MTNoLTI5di0xMGMwLTYtMy05LTEwLTloLTY5Yy04IDAtMTEgMy0xMSA5djEweiIvPjxyZWN0IHg9IjU1MCIgeT0iNjk5IiB3aWR0aD0iMzUwIiBoZWlnaHQ9IjE5MSIgcng9IjMxIi8+PHJlY3QgeD0iNTk5IiB5PSI2OTkiIHdpZHRoPSIzMCIgaGVpZ2h0PSIxODMiIHJ4PSIxMiIgZmlsbD0iIzE2NjI0ZiIvPjxyZWN0IHg9IjgyMSIgeT0iNjk5IiB3aWR0aD0iMzAiIGhlaWdodD0iMTgzIiByeD0iMTIiIGZpbGw9IiMxNjYyNGYiLz48cmVjdCB4PSI1NTAiIHk9Ijc2NiIgd2lkdGg9IjM1MCIgaGVpZ2h0PSIxNyIgZmlsbD0iIzE2NjI0ZiIvPjxyZWN0IHg9IjY4NiIgeT0iNzQ5IiB3aWR0aD0iNzkiIGhlaWdodD0iNjQiIHJ4PSIxMyIgZmlsbD0iIzE2NjI0ZiIvPjxyZWN0IHg9IjcwMyIgeT0iNzY2IiB3aWR0aD0iNDQiIGhlaWdodD0iMjkiLz48L2c+PC9zdmc+Cg==" alt="">
         </div>
         <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">貸出・返却ボード</span><span class="version-badge" id="versionBadge"></span></p>
-          <p class="brand-meta" data-i18n="brandMeta">完全ローカル処理 · 単一HTML</p>
+          <h1 class="brand-name"><span id="brandName">貸出・返却ボード</span></h1>
+          <p class="brand-meta" data-i18n="brandMeta">備品の貸出と返却</p>
         </div>
       </div>
       <div class="header-actions">
@@ -609,19 +565,9 @@
   </header>
 
   <main class="main">
-    <section class="hero" aria-labelledby="heroTitle">
-      <div>
-        <h2 id="heroTitle" data-i18n="introTitle">貸出・返却と未返却を1台で管理</h2>
-        <p data-i18n="lead">誰に何を貸しているかを確認し、返却漏れを未返却0まで管理できます。データはこのブラウザー内で処理します。</p>
-      </div>
-      <div class="local-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
-        <span data-i18n="localBadge">完全ローカル処理</span>
-      </div>
-    </section>
-
-    <!-- APP:BEGIN Loan Board v1.0.0 stable workspace -->
-    <nav class="shell operation-nav" data-i18n-aria-label="quickNavLabel" aria-label="主要操作">
+    <!-- APP:BEGIN Loan Board workspace -->
+    <div class="board-tools">
+    <nav class="operation-nav" data-i18n-aria-label="quickNavLabel" aria-label="主要操作">
       <a href="#boardSection">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8"/></svg>
         <span data-i18n="quickNavBoard">ボード</span>
@@ -647,25 +593,28 @@
         <span data-i18n="quickNavData">データ</span>
       </a>
     </nav>
+      <div class="local-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
+        <span data-i18n="localBadge">完全ローカル処理</span>
+      </div>
+    </div>
     <section class="shell board-shell" id="boardSection" aria-labelledby="boardTitle">
       <div class="board-top">
         <label class="field" for="boardName">
           <span class="field-label" id="boardTitle" data-i18n="boardNameLabel">ボード名</span>
           <input class="input" id="boardName" type="text" maxlength="100" autocomplete="off" data-i18n-placeholder="boardNamePlaceholder" placeholder="2026年度 文化祭">
-          <span class="field-hint" data-i18n="boardNameHint">イベント名や運用名を付けておくと、今どの貸出を管理しているか分かりやすくなります。</span>
         </label>
-        <span class="status-chip" data-i18n="milestoneStatus"></span>
-      </div>
-      <div class="summary-grid" aria-live="polite">
+        <div class="summary-grid" aria-live="polite">
         <div class="summary-card outstanding" id="outstandingSummaryCard"><strong class="summary-value" id="outstandingCount">0</strong><span class="summary-label" data-i18n="outstandingCountLabel">未返却</span></div>
         <div class="summary-card"><strong class="summary-value" id="outstandingBorrowerCount">0</strong><span class="summary-label" data-i18n="outstandingBorrowersLabel">貸出先</span></div>
-        <div class="summary-card"><strong class="summary-value" id="availableSummary">0 / 0</strong><span class="summary-label" data-i18n="availabilitySummaryLabel">利用可能 / 全備品</span></div>
+        <div class="summary-card"><strong class="summary-value" id="availableSummary">0 / 0</strong><span class="summary-label" data-i18n="availabilitySummaryLabel">貸出可 / 総数</span></div>
+      </div>
       </div>
       <div class="outstanding-board">
         <div class="outstanding-board-head">
           <div>
             <h3 data-i18n="outstandingBoardTitle">未返却ボード</h3>
-            <p data-i18n="outstandingBoardLead">誰が何を持っているかを貸出先ごとに確認します。返却操作もここから始められます。</p>
+
           </div>
         </div>
         <div class="outstanding-list" id="outstandingBoard" aria-live="polite"></div>
@@ -674,8 +623,8 @@
 
     <section class="shell checkout-shell" id="checkoutSection" aria-labelledby="checkoutTitle">
       <div class="panel-head">
-        <div><h3 id="checkoutTitle" data-i18n="checkoutTitle">貸し出す</h3><p data-i18n="checkoutLead">貸出先を選び、利用可能な備品をまとめて貸し出します。</p></div>
-        <span class="count-badge" id="availableCheckoutCount" aria-hidden="true">0</span>
+        <div><h3 id="checkoutTitle" data-i18n="checkoutTitle">貸し出す</h3></div>
+        <span class="panel-tally"><span data-i18n="availableLabel">利用可能</span><strong id="availableCheckoutCount">0</strong></span>
       </div>
       <div class="checkout-body">
         <div class="checkout-grid">
@@ -708,8 +657,8 @@
 
     <section class="shell return-shell" id="returnSection" aria-labelledby="returnTitle">
       <div class="panel-head">
-        <div><h3 id="returnTitle" data-i18n="returnTitle">返却する</h3><p data-i18n="returnLead">現在借りている貸出先から選び、まとめて返却または一部だけ返却します。</p></div>
-        <span class="count-badge" id="returnCheckedOutCount" aria-hidden="true">0</span>
+        <div><h3 id="returnTitle" data-i18n="returnTitle">返却する</h3></div>
+        <span class="panel-tally"><span data-i18n="outstandingCountLabel">未返却</span><strong id="returnCheckedOutCount">0</strong></span>
       </div>
       <div class="return-body">
         <div class="return-grid">
@@ -726,7 +675,7 @@
       <div class="panel-head">
         <div>
           <h3 id="historyTitle" data-i18n="historyTitle">履歴</h3>
-          <p data-i18n="historyLead">貸出・返却・取り消しを新しい順に確認できます。取り消せるのは現在の状態と整合する直前操作です。</p>
+
         </div>
         <span class="count-badge" id="historyCount" aria-hidden="true">0</span>
       </div>
@@ -762,7 +711,7 @@
         <div class="panel-head">
           <div>
             <h3 id="itemsTitle" data-i18n="itemsTitle">備品</h3>
-            <p data-i18n="itemsLead">1件ずつの登録に加え、連番をまとめて登録できます。使わない備品は履歴を残したままアーカイブできます。</p>
+
           </div>
           <span class="count-badge" id="itemPanelCount" aria-hidden="true">0</span>
         </div>
@@ -838,7 +787,7 @@
         </div>
       </section>
       <section class="shell panel" aria-labelledby="borrowersTitle">
-        <div class="panel-head"><div><h3 id="borrowersTitle" data-i18n="borrowersTitle">貸出先</h3><p data-i18n="borrowersLead">個人名、班名、部署名などを登録します。現在の貸出点数も確認できます。</p></div><span class="count-badge" id="borrowerPanelCount" aria-hidden="true">0</span></div>
+        <div class="panel-head"><div><h3 id="borrowersTitle" data-i18n="borrowersTitle">貸出先</h3></div><span class="count-badge" id="borrowerPanelCount" aria-hidden="true">0</span></div>
         <div class="panel-body">
           <form class="form-grid" id="borrowerForm">
             <label class="field" for="borrowerName"><span class="field-label" data-i18n="borrowerNameLabel">名前 / 班名 *</span><input class="input" id="borrowerName" name="borrowerName" type="text" maxlength="120" required autocomplete="off" data-i18n-placeholder="borrowerNamePlaceholder" placeholder="警備1班"></label>
@@ -853,7 +802,7 @@
       <div class="panel-head">
         <div>
           <h3 id="dataTitle" data-i18n="dataTitle">データ管理</h3>
-          <p data-i18n="dataLead">自動保存・JSONバックアップと、確認・集計用のCSV出力を管理します。</p>
+
         </div>
       </div>
       <div class="data-body">
@@ -873,10 +822,11 @@
           <div class="data-actions">
             <button class="button primary" id="downloadBackupButton" type="button" data-i18n="downloadBackup">JSONバックアップを保存</button>
             <button class="button" id="restoreBackupButton" type="button" data-i18n="restoreBackup">JSONバックアップから復元</button>
-            <input class="sr-only" id="restoreBackupInput" type="file" accept=".json,application/json">
+            <input class="sr-only" id="restoreBackupInput" type="file" tabindex="-1" accept=".json,application/json">
             <button class="button danger" id="resetDataButton" type="button" data-i18n="resetData">新しいボードにリセット</button>
           </div>
           <div class="data-file-name" id="restoreFileName" hidden></div>
+          <p class="replacement-error" id="replacementError" data-i18n="replaceFailed" role="status" hidden>新しい内容を保存できなかったため、ボードは変更していません。</p>
         </div>
 
         <div class="data-group">
@@ -897,10 +847,10 @@
 
     <!-- APP:END -->
 
-    
+
   </main>
 
-  <footer><span id="footerName">貸出・返却ボード</span> · MIT License · <span data-i18n="footer">貸出の記録はブラウザー内で完結</span></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">—</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-loan-board" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 
   <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true">
     <span id="appToastMessage"></span>
@@ -985,9 +935,9 @@
         <!-- APP:HELP:BEGIN -->
         <h3 data-i18n="helpBasicsTitle">基本操作</h3>
         <ol>
-          <li data-i18n="helpLanguage">表示言語を変更しても、貸出状態と一部返却の検索・選択は保持されます。</li>
-          <li data-i18n="helpStep1">画面上部の操作ナビから、未返却ボード・貸出・返却・履歴・登録管理・データ管理へ移動できます。</li>
-          <li data-i18n="helpStep2">貸出・返却・Undo・自動保存・JSONバックアップ・CSV出力を、1台の端末で利用できます。</li>
+          <li data-i18n="helpStep1">「登録・管理」で備品を登録します。番号違いの同じ備品は一括登録できます。</li>
+          <li data-i18n="helpStep2">「貸出」で貸出先を選ぶか新しく入力し、渡す備品にチェックを付けて貸し出します。</li>
+          <li data-i18n="helpReturn">未返却ボードで貸出先を確認し、戻ってきた備品だけを返却します。</li>
           <li data-i18n="helpReturnSearch">一部返却では備品名・カテゴリ・コードで検索できます。検索で隠れた選択も返却件数に含まれます。</li>
           <li data-i18n="helpArchivedLoans">復元データのアーカイブ済み貸出先も、未返却があればボードと返却欄に表示されます。</li>
           <li data-i18n="helpStep3">CSVは確認・集計用です。Loan Board全体を復元する場合はJSONバックアップを使用してください。</li>
@@ -1002,14 +952,41 @@
         </ul>
         <p data-i18n="helpOffline">配布用HTMLは単体で開けます。必要なコードはHTML内に含まれます。</p>
         <!-- APP:HELP:END -->
-<details class="shell build-details help-build">
-      <summary data-i18n="buildInfo">ビルド情報</summary>
-      <div class="build-grid">
-        <div class="build-item"><span data-i18n="appVersion">アプリバージョン</span><strong id="buildVersion">—</strong></div>
-        <div class="build-item"><span data-i18n="builtAt">生成日時</span><strong id="builtAt">—</strong></div>
-        <div class="build-item"><span data-i18n="dependencies">内包依存数</span><strong id="dependencyCount">0</strong></div>
-      </div>
-    </details>
+        <details class="build-details">
+          <summary>
+            <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="buildInfo">アプリ情報</span>
+            <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <dl class="about-list">
+            <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+            <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+            <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+          </dl>
+          <details class="license-details"><summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+            <pre class="license-text" id="appLicenseText">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+          </details>
+        </details>
       </div>
     </div>
   </dialog>
@@ -1018,8 +995,8 @@
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Loan Board","nameJa":"貸出・返却ボード","slug":"loan-board","version":"1.0.4","description":"Manage equipment checkout, returns, outstanding items, history, autosave, backups, and CSV exports locally on one device.","descriptionJa":"備品の貸出・返却、未返却、履歴、自動保存、バックアップ、CSV出力を1台の端末内で管理する貸出・返却ボードです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-loan-board"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-11-22T16:14:29.4925963Z","app":{"name":"Loan Board","slug":"loan-board","version":"1.0.4"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Loan Board","nameJa":"貸出・返却ボード","slug":"loan-board","version":"1.1.0","description":"Manage equipment checkout, returns, outstanding items, history, autosave, backups, and CSV exports locally on one device.","descriptionJa":"備品の貸出・返却、未返却、履歴、自動保存、バックアップ、CSV出力を1台の端末内で管理する貸出・返却ボードです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-loan-board"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-22T15:36:20.8595629Z","app":{"name":"Loan Board","slug":"loan-board","version":"1.1.0"},"dependencies":[]};
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
       const assetByteCache = new Map();
@@ -1120,68 +1097,66 @@
 
       const translations = {
         ja: {
-          brandMeta:'完全ローカル処理 · 単一HTML',introTitle:'貸出・返却と未返却を1台で管理',lead:'誰に何を貸しているかを確認し、返却漏れを未返却0まで管理できます。データはこのブラウザー内で処理します。',localBadge:'完全ローカル処理',
-          devNotice:'v'+APP_CONFIG.version+' 正式版',
-          quickNavLabel:'主要操作',quickNavBoard:'ボード',quickNavCheckout:'貸出',quickNavReturn:'返却',quickNavHistory:'履歴',quickNavManage:'登録・管理',quickNavData:'データ',boardNameLabel:'ボード名',boardNamePlaceholder:'2026年度 文化祭',boardNameHint:'イベント名や運用名を付けておくと、今どの貸出を管理しているか分かりやすくなります。',milestoneStatus:'v'+APP_CONFIG.version,
+          brandMeta:'備品の貸出と返却',localBadge:'完全ローカル処理',
+          quickNavLabel:'主要操作',quickNavBoard:'ボード',quickNavCheckout:'貸出',quickNavReturn:'返却',quickNavHistory:'履歴',quickNavManage:'登録・管理',quickNavData:'データ',boardNameLabel:'ボード名',boardNamePlaceholder:'2026年度 文化祭',
           itemsCountLabel:'備品',borrowersCountLabel:'貸出先',checkedOutCountLabel:'貸出中',
-          outstandingCountLabel:'未返却',outstandingBorrowersLabel:'貸出先',availabilitySummaryLabel:'利用可能 / 全備品',
-          outstandingBoardTitle:'未返却ボード',outstandingBoardLead:'誰が何を持っているかを貸出先ごとに確認します。返却操作もここから始められます。',
-          allReturnedTitle:'すべて返却済みです',allReturnedBody:'未返却の備品はありません。',startCheckout:'貸し出す',firstCheckoutPrefix:'貸出開始',boardReturnAll:'すべて返却',boardPartialReturn:'一部返却',
-          historyTitle:'履歴',historyLead:'貸出・返却・取り消しを新しい順に確認できます。取り消せるのは現在の状態と整合する直前操作です。',
+          outstandingCountLabel:'未返却',outstandingBorrowersLabel:'貸出先',availabilitySummaryLabel:'貸出可 / 総数',
+          outstandingBoardTitle:'未返却ボード',
+          noEquipmentYet:'貸し出す備品がありません',noEquipmentHint:'無線機や三脚などを、1点ずつでも連番でも登録できます。',firstEquipment:'備品を登録',readyTitle:'貸出を始められます',readyHint:'貸出先と備品を選んで記録します。',allReturnedTitle:'すべて返却済みです',allReturnedBody:'未返却の備品はありません。',startCheckout:'貸し出す',firstCheckoutPrefix:'貸出開始',boardReturnAll:'すべて返却',boardPartialReturn:'一部返却',
+          historyTitle:'履歴',
           historySearchLabel:'履歴を検索',historySearchPlaceholder:'貸出先名・備品名・コードで検索',historyTypeLabel:'操作',historyTypeAll:'すべて',historyTypeCheckout:'貸出',historyTypeReturn:'返却',historyTypeUndo:'Undo',historyOrderLabel:'並び順',historyNewest:'新しい順',historyOldest:'古い順',historyEmpty:'まだ操作履歴はありません。',historyNoMatch:'検索条件に一致する履歴はありません。',
           historyCheckout:'貸出',historyReturn:'返却',historyUndoCheckout:'貸出を元に戻した',historyUndoReturn:'返却を元に戻した',undone:'取り消し済み',undo:'元に戻す',undoComplete:'操作を元に戻しました',undoUnavailable:'この操作は現在の状態では元に戻せません',
-          checkoutTitle:'貸し出す',checkoutLead:'貸出先を選び、利用可能な備品をまとめて貸し出します。',checkoutBorrowerLabel:'貸出先',checkoutBorrowerPlaceholder:'名前・班名を検索または入力',checkoutBorrowerHint:'既存の貸出先を選ぶか、新しい名前をその場で追加できます。',
+          checkoutTitle:'貸し出す',checkoutBorrowerLabel:'貸出先',checkoutBorrowerPlaceholder:'名前・班名を検索または入力',checkoutBorrowerHint:'既存の貸出先を選ぶか、新しい名前をその場で追加できます。',
           selectedBorrowerLabel:'選択中の貸出先',clearSelection:'選択を解除',existingBorrower:'登録済み',addNewBorrowerPrefix:'新しい貸出先として追加',noBorrowerSuggestion:'名前や班名を入力してください。',
           checkoutItemsLabel:'貸し出す備品',checkoutItemPlaceholder:'備品名・カテゴリ・コードで検索',availableLabel:'利用可能',selectedLabel:'選択中',checkoutNoItems:'利用可能な備品がありません。返却すると再び選択できます。',checkoutNoMatch:'検索条件に一致する利用可能な備品がありません。',
           checkoutSummaryEmpty:'貸出先と備品を選択してください。',checkoutSelectBorrower:'貸出先を選択してください。',checkoutSelectItems:'貸し出す備品を1件以上選択してください。',checkoutButtonEmpty:'貸出先と備品を選択',
-          returnTitle:'返却する',returnLead:'現在借りている貸出先から選び、まとめて返却または一部だけ返却します。',returnBorrowerLabel:'現在借りている貸出先',
+          returnTitle:'返却する',returnBorrowerLabel:'現在借りている貸出先',
           noOutstandingTitle:'現在、貸出中の備品はありません',noOutstandingBody:'貸し出した備品があると、ここに返却する相手が表示されます。',selectReturnBorrower:'返却する貸出先を選択してください。',
           returnSelectedBorrower:'返却する貸出先',allReturn:'すべて返却',partialReturn:'一部だけ返却',cancelPartial:'部分返却をやめる',returnSelected:'選択した備品を返却',returnSelectedCount:'返却選択中',
           returnSearchLabel:'返却する備品を検索',returnSearchPlaceholder:'備品名・カテゴリ・コードで検索',returnNoMatch:'検索条件に一致する未返却の備品はありません。',returnMatchingCount:'検索結果',returnHiddenSelectedCount:'検索で非表示の選択済み',
           returnedAll:'すべて返却しました',returnedPartial:'点を返却しました',remainingPrefix:'残り',remainingSuffix:'点',returnItemHint:'返ってきた備品だけを選択してください。',
-          itemsTitle:'備品',itemsLead:'1件ずつの登録に加え、連番をまとめて登録できます。使わない備品は履歴を残したままアーカイブできます。',batchCreateTitle:'連番をまとめて登録',batchNamePrefixLabel:'備品名の共通部分 *',batchNamePrefixPlaceholder:'無線機',batchStartLabel:'開始番号',batchCountLabel:'登録数',batchDigitsLabel:'桁数',batchCodePrefixLabel:'管理コードの共通部分',batchCodePrefixPlaceholder:'RADIO-',batchCodePrefixHint:'空欄なら管理コードは付けません。入力すると番号を続けて付けます。',batchPreviewLabel:'登録予定',batchAdd:'まとめて追加',batchAdded:'件の備品を追加しました',batchInvalid:'共通名・開始番号・登録数・桁数を確認してください。',batchDuplicateCode:'生成される管理コードが既存の備品と重複します。',itemSearchLabel:'備品を検索',itemSearchPlaceholder:'備品名・カテゴリ・コード',itemStatusFilterLabel:'表示',itemFilterActive:'有効',itemFilterArchived:'アーカイブ済み',itemFilterAll:'すべて',activeItemsLabel:'有効',archivedItemsLabel:'アーカイブ',archived:'アーカイブ済み',archive:'アーカイブ',restore:'復帰',archiveBlocked:'貸出中の備品は返却してからアーカイブしてください。',archiveBlockedTitle:'貸出中はアーカイブできません',itemArchived:'備品をアーカイブしました',itemRestored:'備品を復帰しました',itemNoMatch:'条件に一致する備品はありません。',borrowersTitle:'貸出先',borrowersLead:'個人名、班名、部署名などを登録します。現在の貸出点数も確認できます。',
+          itemsTitle:'備品',batchCreateTitle:'連番をまとめて登録',batchNamePrefixLabel:'備品名の共通部分 *',batchNamePrefixPlaceholder:'無線機',batchStartLabel:'開始番号',batchCountLabel:'登録数',batchDigitsLabel:'桁数',batchCodePrefixLabel:'管理コードの共通部分',batchCodePrefixPlaceholder:'RADIO-',batchCodePrefixHint:'空欄なら管理コードは付けません。入力すると番号を続けて付けます。',batchPreviewLabel:'登録予定',batchAdd:'まとめて追加',batchAdded:'件の備品を追加しました',batchInvalid:'共通名・開始番号・登録数・桁数を確認してください。',batchDuplicateCode:'生成される管理コードが既存の備品と重複します。',itemSearchLabel:'備品を検索',itemSearchPlaceholder:'備品名・カテゴリ・コード',itemStatusFilterLabel:'表示',itemFilterActive:'有効',itemFilterArchived:'アーカイブ済み',itemFilterAll:'すべて',activeItemsLabel:'有効',archivedItemsLabel:'アーカイブ',archived:'アーカイブ済み',archive:'アーカイブ',restore:'復帰',archiveBlocked:'貸出中の備品は返却してからアーカイブしてください。',archiveBlockedTitle:'貸出中はアーカイブできません',itemArchived:'備品をアーカイブしました',itemRestored:'備品を復帰しました',itemNoMatch:'条件に一致する備品はありません。',borrowersTitle:'貸出先',
           itemNameLabel:'備品名 *',itemNamePlaceholder:'無線機 01',categoryLabel:'カテゴリ',categoryPlaceholder:'無線機',codeLabel:'管理コード',codePlaceholder:'RADIO-01',noteLabel:'メモ',itemNotePlaceholder:'受け渡し時に確認したいことなど',addItem:'備品を追加',
           borrowerNameLabel:'名前 / 班名 *',borrowerNamePlaceholder:'警備1班',borrowerNotePlaceholder:'担当者名など、必要最小限の補足',addBorrower:'貸出先を追加',
           emptyItemsTitle:'まだ備品がありません',emptyItemsBody:'上のフォームから備品を追加すると、ここに一覧が表示されます。',emptyBorrowersTitle:'まだ貸出先がありません',emptyBorrowersBody:'名前や班名を追加すると、ここから確認・編集できます。',
           available:'利用可能',checkedOut:'貸出中',lentToPrefix:'貸出先',checkedOutAtPrefix:'貸出',categoryPrefix:'カテゴリ',codePrefix:'コード',borrowedItemsPrefix:'貸出中',
           edit:'編集',editItemTitle:'備品を編集',editBorrowerTitle:'貸出先を編集',cancel:'キャンセル',saveChanges:'変更を保存',itemAdded:'備品を追加しました',borrowerAdded:'貸出先を追加しました',itemUpdated:'備品を更新しました',borrowerUpdated:'貸出先を更新しました',close:'閉じる',
-          helpLanguage:'表示言語を変更しても、貸出状態と一部返却の検索・選択は保持されます。',
-          helpTitle:'使い方と注意事項',helpBasicsTitle:'基本操作',helpStep1:'画面上部の操作ナビから、未返却ボード・貸出・返却・履歴・登録管理・データ管理へ移動できます。',helpStep2:'貸出・返却・Undo・自動保存・JSONバックアップ・CSV出力を、1台の端末で利用できます。',helpStep3:'CSVは確認・集計用です。Loan Board全体を復元する場合はJSONバックアップを使用してください。',
+
+          helpReturn:'未返却ボードで貸出先を確認し、戻ってきた備品だけを返却します。',helpTitle:'使い方と注意事項',helpBasicsTitle:'基本操作',helpStep1:'「登録・管理」で備品を登録します。番号違いの同じ備品は一括登録できます。',helpStep2:'「貸出」で貸出先を選ぶか新しく入力し、渡す備品にチェックを付けて貸し出します。',helpStep3:'CSVは確認・集計用です。Loan Board全体を復元する場合はJSONバックアップを使用してください。',
           helpReturnSearch:'一部返却では備品名・カテゴリ・コードで検索できます。検索で隠れた選択も返却件数に含まれます。貸出先の変更やキャンセルで選択と検索を解除します。',helpArchivedLoans:'復元データのアーカイブ済み貸出先も、未返却があればボードと返却欄に表示されます。新たな貸出の候補には表示されません。',
           helpPrivacyTitle:'プライバシー',helpPrivacyBody: "入力内容、貸出状態、返却状態、操作履歴はブラウザー内で処理され、このアプリから外部サーバーへ送信されません。",helpNotesTitle:'現在の制限',helpNoteStorage:'自動保存はブラウザー内の保存領域を使います。サイトデータ削除やブラウザー設定などで消える場合があるため、重要なデータはJSONバックアップも保存してください。',helpNoteUndo:'Undoは履歴を削除せず、取り消しイベントを追加して状態を戻します。',helpNoteData:'電話番号や住所など、貸出管理に不要な個人情報は入力しないことを推奨します。',helpOffline:'配布用HTMLは単体で開けます。必要なコードはHTML内に含まれます。',
-          dataTitle:'データ管理',dataLead:'自動保存・JSONバックアップと、確認・集計用のCSV出力を管理します。',backupGroupTitle:'バックアップ / 復元',backupGroupLead:'Loan Board全体を復元する用途にはJSONバックアップを使用します。',csvGroupTitle:'CSV出力',csvGroupLead:'Excelなどで確認・集計するための出力です。CSVからLoan Board全体を復元することはできません。',exportOutstandingCsv:'未返却一覧CSV',exportHistoryCsv:'操作履歴CSV',exportItemsCsv:'備品一覧CSV',csvExported:'CSVを保存しました',downloadBackup:'JSONバックアップを保存',restoreBackup:'JSONバックアップから復元',resetData:'新しいボードにリセット',storageNote:'自動保存データはこのブラウザー内に保存されます。ブラウザーのサイトデータ削除、プライベートブラウズ、ファイルの開き方や保存場所の変更などで利用できなくなる場合があります。重要な運用ではJSONバックアップを併用してください。',storageReadyTitle:'自動保存を利用できます',storageReadyBody:'変更するとこのブラウザーへ自動保存されます。',storageSavingTitle:'保存中…',storageSavingBody:'このブラウザーへ変更内容を保存しています。',storageSavedTitle:'このブラウザーに保存済み',storageSavedBody:'最終保存',storageUnavailableTitle:'自動保存を利用できません',storageUnavailableBody:'このブラウザーの保存領域へ書き込めません。JSONバックアップをご利用ください。',storageLoadErrorTitle:'保存データを読み込めませんでした',storageLoadErrorBody:'既存の自動保存データは上書きしていません。JSONバックアップから復元するか、新しいボードにリセットしてください。',restoredOnLoad:'前回の自動保存データを復元しました',backupSaved:'JSONバックアップを保存しました',backupInvalid:'このファイルはLoan Boardの有効なJSONバックアップではありません。',backupTooLarge:'バックアップファイルが大きすぎます。',restoreConfirm:'現在のボード全体をバックアップ内容で置き換えます。復元しますか？',restoreComplete:'JSONバックアップから復元しました',resetConfirm:'備品・貸出先・貸出状態・履歴をすべて削除して、新しいボードにしますか？',resetComplete:'新しいボードにリセットしました',selectedBackupFile:'選択したファイル',buildInfo:'ビルド情報',appVersion:'アプリバージョン',builtAt:'生成日時',dependencies:'内包依存数',footer:'貸出の記録はブラウザー内で完結'
+          dataTitle:'データ管理',backupGroupTitle:'バックアップ / 復元',backupGroupLead:'Loan Board全体を復元する用途にはJSONバックアップを使用します。',csvGroupTitle:'CSV出力',csvGroupLead:'Excelなどで確認・集計するための出力です。CSVからLoan Board全体を復元することはできません。',exportOutstandingCsv:'未返却一覧CSV',exportHistoryCsv:'操作履歴CSV',exportItemsCsv:'備品一覧CSV',csvExported:'CSVを保存しました',downloadBackup:'JSONバックアップを保存',restoreBackup:'JSONバックアップから復元',resetData:'新しいボードにリセット',storageNote:'自動保存データはこのブラウザー内に保存されます。ブラウザーのサイトデータ削除、プライベートブラウズ、ファイルの開き方や保存場所の変更などで利用できなくなる場合があります。重要な運用ではJSONバックアップを併用してください。',storageReadyTitle:'自動保存を利用できます',storageReadyBody:'変更するとこのブラウザーへ自動保存されます。',storageSavingTitle:'保存中…',storageSavingBody:'このブラウザーへ変更内容を保存しています。',storageSavedTitle:'このブラウザーに保存済み',storageSavedBody:'最終保存',storageUnavailableTitle:'自動保存を利用できません',storageUnavailableBody:'このブラウザーの保存領域へ書き込めません。JSONバックアップをご利用ください。',storageLoadErrorTitle:'保存データを読み込めませんでした',storageLoadErrorBody:'既存の自動保存データは上書きしていません。JSONバックアップから復元するか、新しいボードにリセットしてください。',restoredOnLoad:'前回の自動保存データを復元しました',backupSaved:'JSONバックアップを保存しました',backupInvalid:'このファイルはLoan Boardの有効なJSONバックアップではありません。',backupTooLarge:'バックアップファイルが大きすぎます。',restoreConfirm:'現在のボード全体をバックアップ内容で置き換えます。復元しますか？',replaceFailed:'新しい内容を保存できなかったため、ボードは変更していません。',restoreComplete:'JSONバックアップから復元しました',resetConfirm:'備品・貸出先・貸出状態・履歴をすべて削除して、新しいボードにしますか？',resetComplete:'新しいボードにリセットしました',selectedBackupFile:'選択したファイル',buildInfo:'アプリ情報',appVersion:'バージョン',appLicense:'ライセンス',licenseTextTitle:'ライセンス全文',builtAt:'生成日時',
         },
         en: {
-          brandMeta:'Fully local · Single HTML',introTitle:'Manage checkout, return, and outstanding equipment on one device',lead:'See who has what, record returns, and work toward zero outstanding items. Data is processed in this browser.',localBadge:'Fully local processing',
-          devNotice:'v'+APP_CONFIG.version+' stable release',
-          quickNavLabel:'Main operations',quickNavBoard:'Board',quickNavCheckout:'Checkout',quickNavReturn:'Return',quickNavHistory:'History',quickNavManage:'Manage',quickNavData:'Data',boardNameLabel:'Board name',boardNamePlaceholder:'School Festival 2026',boardNameHint:'Use an event or operation name so it is clear which lending session this board represents.',milestoneStatus:'v'+APP_CONFIG.version,
+          brandMeta:'Equipment checkout & return',localBadge:'Fully local processing',
+          quickNavLabel:'Main operations',quickNavBoard:'Board',quickNavCheckout:'Checkout',quickNavReturn:'Return',quickNavHistory:'History',quickNavManage:'Manage',quickNavData:'Data',boardNameLabel:'Board name',boardNamePlaceholder:'School Festival 2026',
           itemsCountLabel:'Equipment',borrowersCountLabel:'Borrowers',checkedOutCountLabel:'Checked out',
           outstandingCountLabel:'Outstanding',outstandingBorrowersLabel:'Borrowers',availabilitySummaryLabel:'Available / total',
-          outstandingBoardTitle:'Outstanding board',outstandingBoardLead:'See who currently has each item, grouped by borrower, and start return actions here.',
-          allReturnedTitle:'Everything has been returned',allReturnedBody:'There is no outstanding equipment.',startCheckout:'Check out equipment',firstCheckoutPrefix:'First checkout',boardReturnAll:'Return all',boardPartialReturn:'Return some',
-          historyTitle:'History',historyLead:'Review checkout, return, and undo events newest first. Only the most recent compatible operation can be undone.',
+          outstandingBoardTitle:'Outstanding board',
+          noEquipmentYet:'No equipment to lend',noEquipmentHint:'Add an item, or register a numbered set in one go.',firstEquipment:'Add equipment',readyTitle:'Ready for the first checkout',readyHint:'Choose a borrower and the equipment they need.',allReturnedTitle:'Everything has been returned',allReturnedBody:'There is no outstanding equipment.',startCheckout:'Check out equipment',firstCheckoutPrefix:'First checkout',boardReturnAll:'Return all',boardPartialReturn:'Return some',
+          historyTitle:'History',
           historySearchLabel:'Search history',historySearchPlaceholder:'Search borrower, equipment, or code',historyTypeLabel:'Action',historyTypeAll:'All',historyTypeCheckout:'Checkout',historyTypeReturn:'Return',historyTypeUndo:'Undo',historyOrderLabel:'Order',historyNewest:'Newest first',historyOldest:'Oldest first',historyEmpty:'No operation history yet.',historyNoMatch:'No history matches this search.',
           historyCheckout:'Checkout',historyReturn:'Return',historyUndoCheckout:'Checkout undone',historyUndoReturn:'Return undone',undone:'Undone',undo:'Undo',undoComplete:'Operation undone',undoUnavailable:'This operation can no longer be undone from the current state',
-          checkoutTitle:'Check out',checkoutLead:'Choose a borrower and check out multiple available items at once.',checkoutBorrowerLabel:'Borrower',checkoutBorrowerPlaceholder:'Search or enter a name / team',checkoutBorrowerHint:'Choose an existing borrower or add a new name here.',
+          checkoutTitle:'Check out',checkoutBorrowerLabel:'Borrower',checkoutBorrowerPlaceholder:'Search or enter a name / team',checkoutBorrowerHint:'Choose an existing borrower or add a new name here.',
           selectedBorrowerLabel:'Selected borrower',clearSelection:'Clear selection',existingBorrower:'Saved',addNewBorrowerPrefix:'Add as new borrower',noBorrowerSuggestion:'Enter a person or team name.',
           checkoutItemsLabel:'Equipment to check out',checkoutItemPlaceholder:'Search by item, category, or code',availableLabel:'Available',selectedLabel:'Selected',checkoutNoItems:'No equipment is currently available. Returned items become available again.',checkoutNoMatch:'No available equipment matches this search.',
           checkoutSummaryEmpty:'Choose a borrower and at least one item.',checkoutSelectBorrower:'Choose a borrower.',checkoutSelectItems:'Select at least one item to check out.',checkoutButtonEmpty:'Choose borrower and equipment',
-          returnTitle:'Return',returnLead:'Choose a borrower who currently has equipment, then return everything or only selected items.',returnBorrowerLabel:'Borrowers with equipment',
+          returnTitle:'Return',returnBorrowerLabel:'Borrowers with equipment',
           noOutstandingTitle:'No equipment is currently checked out',noOutstandingBody:'Borrowers with checked-out equipment will appear here.',selectReturnBorrower:'Choose a borrower to return equipment.',
           returnSelectedBorrower:'Borrower to return',allReturn:'Return all',partialReturn:'Return some',cancelPartial:'Cancel partial return',returnSelected:'Return selected items',returnSelectedCount:'Selected for return',
           returnSearchLabel:'Search items to return',returnSearchPlaceholder:'Equipment, category, or code',returnNoMatch:'No outstanding items match this search.',returnMatchingCount:'Matches',returnHiddenSelectedCount:'Selected items hidden by search',
           returnedAll:'All items returned',returnedPartial:' item(s) returned',remainingPrefix:'Remaining',remainingSuffix:' item(s)',returnItemHint:'Select only the items that have been returned.',
-          itemsTitle:'Equipment',itemsLead:'Add equipment one at a time or create numbered items in a batch. Archive unused items without removing their history.',batchCreateTitle:'Add numbered equipment in a batch',batchNamePrefixLabel:'Shared equipment name *',batchNamePrefixPlaceholder:'Radio',batchStartLabel:'Start number',batchCountLabel:'Quantity',batchDigitsLabel:'Digits',batchCodePrefixLabel:'Item-code prefix',batchCodePrefixPlaceholder:'RADIO-',batchCodePrefixHint:'Leave blank for no item code. When entered, the number is appended.',batchPreviewLabel:'Preview',batchAdd:'Add batch',batchAdded:' equipment item(s) added',batchInvalid:'Check the shared name, start number, quantity, and digits.',batchDuplicateCode:'A generated item code conflicts with existing equipment.',itemSearchLabel:'Search equipment',itemSearchPlaceholder:'Equipment, category, or code',itemStatusFilterLabel:'Show',itemFilterActive:'Active',itemFilterArchived:'Archived',itemFilterAll:'All',activeItemsLabel:'Active',archivedItemsLabel:'Archived',archived:'Archived',archive:'Archive',restore:'Restore',archiveBlocked:'Return checked-out equipment before archiving it.',archiveBlockedTitle:'Checked-out equipment cannot be archived',itemArchived:'Equipment archived',itemRestored:'Equipment restored',itemNoMatch:'No equipment matches the current filters.',borrowersTitle:'Borrowers',borrowersLead:'Register a person, team, or department and see the number of items they currently hold.',
+          itemsTitle:'Equipment',batchCreateTitle:'Add numbered equipment in a batch',batchNamePrefixLabel:'Shared equipment name *',batchNamePrefixPlaceholder:'Radio',batchStartLabel:'Start number',batchCountLabel:'Quantity',batchDigitsLabel:'Digits',batchCodePrefixLabel:'Item-code prefix',batchCodePrefixPlaceholder:'RADIO-',batchCodePrefixHint:'Leave blank for no item code. When entered, the number is appended.',batchPreviewLabel:'Preview',batchAdd:'Add batch',batchAdded:' equipment item(s) added',batchInvalid:'Check the shared name, start number, quantity, and digits.',batchDuplicateCode:'A generated item code conflicts with existing equipment.',itemSearchLabel:'Search equipment',itemSearchPlaceholder:'Equipment, category, or code',itemStatusFilterLabel:'Show',itemFilterActive:'Active',itemFilterArchived:'Archived',itemFilterAll:'All',activeItemsLabel:'Active',archivedItemsLabel:'Archived',archived:'Archived',archive:'Archive',restore:'Restore',archiveBlocked:'Return checked-out equipment before archiving it.',archiveBlockedTitle:'Checked-out equipment cannot be archived',itemArchived:'Equipment archived',itemRestored:'Equipment restored',itemNoMatch:'No equipment matches the current filters.',borrowersTitle:'Borrowers',
           itemNameLabel:'Equipment name *',itemNamePlaceholder:'Radio 01',categoryLabel:'Category',categoryPlaceholder:'Radio',codeLabel:'Item code',codePlaceholder:'RADIO-01',noteLabel:'Notes',itemNotePlaceholder:'Anything to verify when handing over the item',addItem:'Add equipment',
           borrowerNameLabel:'Name / team *',borrowerNamePlaceholder:'Security Team 1',borrowerNotePlaceholder:'Only the minimum extra context you need',addBorrower:'Add borrower',
           emptyItemsTitle:'No equipment yet',emptyItemsBody:'Add equipment with the form above and it will appear here.',emptyBorrowersTitle:'No borrowers yet',emptyBorrowersBody:'Add a person or team and it will appear here for review and editing.',
           available:'Available',checkedOut:'Checked out',lentToPrefix:'Borrower',checkedOutAtPrefix:'Checked out',categoryPrefix:'Category',codePrefix:'Code',borrowedItemsPrefix:'Checked out',
           edit:'Edit',editItemTitle:'Edit equipment',editBorrowerTitle:'Edit borrower',cancel:'Cancel',saveChanges:'Save changes',itemAdded:'Equipment added',borrowerAdded:'Borrower added',itemUpdated:'Equipment updated',borrowerUpdated:'Borrower updated',close:'Close',
-          helpLanguage:'Changing the interface language keeps loans and partial-return search and selections unchanged.',
-          helpTitle:'How to use & notes',helpBasicsTitle:'Basics',helpStep1:'Use the operation navigation near the top to jump to the board, checkout, return, history, registration / management, or data management.',helpStep2:'Checkout, return, Undo, autosave, JSON backup, and CSV export are available on one device.',helpStep3:'CSV is for review and analysis. Use JSON backup when you need to restore the complete Loan Board state.',
+
+          helpReturn:'Find the borrower on the outstanding board, then return all or just the items they brought back.',helpTitle:'How to use & notes',helpBasicsTitle:'Basics',helpStep1:'Open Manage to add equipment. Use batch registration for a numbered set.',helpStep2:'Under Checkout, choose or create a borrower, select their items, and confirm the checkout.',helpStep3:'CSV is for review and analysis. Use JSON backup when you need to restore the complete Loan Board state.',
           helpReturnSearch:'In partial return, search equipment names, categories, or codes. Selected items hidden by search are still included in the return total. Changing borrower or cancelling clears the search and selection.',helpArchivedLoans:'Archived borrowers in restored data remain on the board and return list while they have outstanding loans. They are not offered for new checkouts.',
           helpPrivacyTitle:'Privacy',helpPrivacyBody: "Entries, loan state, return state, and operation history are processed in the browser and are not sent to an external server.",helpNotesTitle:'Current limitations',helpNoteStorage:'Autosave uses browser storage, which can be cleared by browser settings or become unavailable depending on how the file is opened. Keep JSON backups for important data.',helpNoteUndo:'Undo keeps the original history and adds an undo event while restoring state.',helpNoteData:'Avoid entering phone numbers, addresses, or other personal information that is unnecessary for lending.',helpOffline:'The distributable HTML opens by itself and includes the required code.',
-          dataTitle:'Data management',dataLead:'Manage autosave, JSON backup / restore, and CSV exports for review and analysis.',backupGroupTitle:'Backup / restore',backupGroupLead:'Use JSON backup when you need to restore the complete Loan Board state.',csvGroupTitle:'CSV export',csvGroupLead:'These files are for review and analysis in spreadsheet apps. CSV cannot restore the complete Loan Board state.',exportOutstandingCsv:'Outstanding CSV',exportHistoryCsv:'Operation history CSV',exportItemsCsv:'Equipment CSV',csvExported:'CSV saved',downloadBackup:'Save JSON backup',restoreBackup:'Restore JSON backup',resetData:'Reset to a new board',storageNote:'Autosave is stored in this browser. It can become unavailable after clearing site data, in private browsing, or depending on how or where a local file is opened. Keep JSON backups for important operations.',storageReadyTitle:'Autosave is available',storageReadyBody:'Changes will be saved automatically in this browser.',storageSavingTitle:'Saving…',storageSavingBody:'Saving changes in this browser.',storageSavedTitle:'Saved in this browser',storageSavedBody:'Last saved',storageUnavailableTitle:'Autosave is unavailable',storageUnavailableBody:'This browser cannot write to its local storage. Use JSON backups instead.',storageLoadErrorTitle:'Saved data could not be loaded',storageLoadErrorBody:'The existing autosave data has not been overwritten. Restore a JSON backup or reset to a new board.',restoredOnLoad:'Restored the previous autosave data',backupSaved:'JSON backup saved',backupInvalid:'This file is not a valid Loan Board JSON backup.',backupTooLarge:'The backup file is too large.',restoreConfirm:'Replace the entire current board with this backup?',restoreComplete:'Restored from JSON backup',resetConfirm:'Delete all equipment, borrowers, loan state, and history and start a new board?',resetComplete:'Reset to a new board',selectedBackupFile:'Selected file',buildInfo:'Build information',appVersion:'App version',builtAt:'Built at',dependencies:'Embedded dependencies',footer:'Loan records stay in the browser'
+          dataTitle:'Data management',backupGroupTitle:'Backup / restore',backupGroupLead:'Use JSON backup when you need to restore the complete Loan Board state.',csvGroupTitle:'CSV export',csvGroupLead:'These files are for review and analysis in spreadsheet apps. CSV cannot restore the complete Loan Board state.',exportOutstandingCsv:'Outstanding CSV',exportHistoryCsv:'Operation history CSV',exportItemsCsv:'Equipment CSV',csvExported:'CSV saved',downloadBackup:'Save JSON backup',restoreBackup:'Restore JSON backup',resetData:'Reset to a new board',storageNote:'Autosave is stored in this browser. It can become unavailable after clearing site data, in private browsing, or depending on how or where a local file is opened. Keep JSON backups for important operations.',storageReadyTitle:'Autosave is available',storageReadyBody:'Changes will be saved automatically in this browser.',storageSavingTitle:'Saving…',storageSavingBody:'Saving changes in this browser.',storageSavedTitle:'Saved in this browser',storageSavedBody:'Last saved',storageUnavailableTitle:'Autosave is unavailable',storageUnavailableBody:'This browser cannot write to its local storage. Use JSON backups instead.',storageLoadErrorTitle:'Saved data could not be loaded',storageLoadErrorBody:'The existing autosave data has not been overwritten. Restore a JSON backup or reset to a new board.',restoredOnLoad:'Restored the previous autosave data',backupSaved:'JSON backup saved',backupInvalid:'This file is not a valid Loan Board JSON backup.',backupTooLarge:'The backup file is too large.',restoreConfirm:'Replace the entire current board with this backup?',replaceFailed:'Could not save the replacement. Your current board has not changed.',restoreComplete:'Restored from JSON backup',resetConfirm:'Delete all equipment, borrowers, loan state, and history and start a new board?',resetComplete:'Reset to a new board',selectedBackupFile:'Selected file',buildInfo:'About this app',appVersion:'Version',appLicense:'License',licenseTextTitle:'Full license text',builtAt:'Built at',
         }
       };
 
@@ -1194,7 +1169,7 @@
       const MAX_BACKUP_BYTES=10*1024*1024;
       let language=readLanguage();
       const storageControl={mode:'ready',lastSavedAt:null,blocked:false,loaded:false};
-      let persistTimer=0;
+      let persistTimer=0, restoreGeneration=0;
       let state=loadInitialState();
       const checkoutState={selectedBorrowerId:null,selectedItemIds:new Set()};
       const returnState={selectedBorrowerId:null,partialMode:false,selectedItemIds:new Set(),query:''};
@@ -1232,13 +1207,13 @@
       function loadInitialState(){
         let raw;
         try{raw=localStorage.getItem(storageKey);}catch{storageControl.mode='unavailable';storageControl.blocked=true;return createInitialState();}
-        if(!raw)return createInitialState();
+        if(raw===null)return createInitialState();
         try{
           const envelope=JSON.parse(raw),loaded=parseStateEnvelope(envelope,STORAGE_FORMAT);
           storageControl.mode='saved';storageControl.lastSavedAt=optionalIso(envelope.savedAt)||null;storageControl.loaded=true;return loaded;
         }catch{storageControl.mode='load-error';storageControl.blocked=true;return createInitialState();}
       }
-      function storageEnvelope(savedAt){return{format:STORAGE_FORMAT,schemaVersion:STORAGE_SCHEMA_VERSION,appSlug:APP_CONFIG.slug,appVersion:APP_CONFIG.version,savedAt,data:snapshotState()};}
+      function storageEnvelope(savedAt,data=snapshotState()){return{format:STORAGE_FORMAT,schemaVersion:STORAGE_SCHEMA_VERSION,appSlug:APP_CONFIG.slug,appVersion:APP_CONFIG.version,savedAt,data};}
       function backupEnvelope(){const exportedAt=new Date().toISOString();return{format:BACKUP_FORMAT,schemaVersion:STORAGE_SCHEMA_VERSION,appSlug:APP_CONFIG.slug,appVersion:APP_CONFIG.version,exportedAt,data:snapshotState()};}
       function renderStorageStatus(){
         const root=$('#storageStatus');if(!root)return;
@@ -1311,24 +1286,36 @@
         const rows=state.items.map(item=>{const borrower=item.currentBorrowerId?borrowerById(item.currentBorrowerId):null;return[state.board.name,item.name,item.category,item.code,item.note,csvStatus(item),csvYesNo(item.archived),borrower?.name||'',item.currentCheckoutAt||'',item.createdAt||'',item.updatedAt||''];});
         downloadCsv('equipment',headers,rows);
       }
-      function restoreState(nextState){state=nextState;clearUiSelections();storageControl.blocked=false;storageControl.mode='ready';storageControl.lastSavedAt=null;render();persistState();}
+      // Write the complete replacement first. Web Storage leaves the old value intact on failure.
+      // Never drop the old board, its pending save, or the operator's selection to report a failed import.
+      function restoreState(nextState){
+        const savedAt=new Date().toISOString();
+        try{localStorage.setItem(storageKey,JSON.stringify(storageEnvelope(savedAt,nextState)));}
+        catch{$('#replacementError').hidden=false;showToast(t('replaceFailed'));return false;}
+        clearTimeout(persistTimer);persistTimer=0;
+        state=nextState;clearUiSelections();storageControl.blocked=false;storageControl.mode='saved';storageControl.lastSavedAt=savedAt;
+        $('#replacementError').hidden=true;render(false);return true;
+      }
       function resetAllData(){
+        ++restoreGeneration;
         if(!window.confirm(t('resetConfirm')))return;
-        try{localStorage.removeItem(storageKey);}catch{}
-        state=createInitialState();clearUiSelections();storageControl.blocked=false;storageControl.mode='ready';storageControl.lastSavedAt=null;render();persistState();showToast(t('resetComplete'));
+        if(restoreState(createInitialState())){$('#restoreFileName').hidden=true;showToast(t('resetComplete'));}
       }
       async function restoreBackupFile(file){
+        const generation=++restoreGeneration;
         $('#restoreFileName').hidden=false;$('#restoreFileName').textContent=t('selectedBackupFile')+': '+file.name;
         if(file.size>MAX_BACKUP_BYTES){showToast(t('backupTooLarge'));return;}
         try{
-          const envelope=JSON.parse(await file.text()),nextState=parseStateEnvelope(envelope,BACKUP_FORMAT);
+          const text=await file.text();
+          if(generation!==restoreGeneration)return;
+          const nextState=parseStateEnvelope(JSON.parse(text),BACKUP_FORMAT);
           if(!window.confirm(t('restoreConfirm')))return;
-          restoreState(nextState);showToast(t('restoreComplete'));
-        }catch{showToast(t('backupInvalid'));}
+          if(restoreState(nextState))showToast(t('restoreComplete'));
+        }catch{if(generation===restoreGeneration)showToast(t('backupInvalid'));}
       }
 
       const AppToast=(()=>{const root=$('#appToast'),message=$('#appToastMessage'),action=$('#appToastAction');let timer=0,actionHandler=null;
-        function dismiss(){clearTimeout(timer);timer=0;root.classList.remove('show');actionHandler=null;}
+        function dismiss(){clearTimeout(timer);timer=0;root.classList.remove('show');action.hidden=true;actionHandler=null;}
         function show({message:text='',actionLabel='',onAction=null,duration=3200}={}){clearTimeout(timer);message.textContent=String(text);actionHandler=typeof onAction==='function'?onAction:null;action.textContent=actionLabel||'';action.hidden=!actionHandler||!actionLabel;root.classList.add('show');if(duration>0)timer=window.setTimeout(dismiss,duration);return Object.freeze({dismiss});}
         action.addEventListener('click',()=>{const handler=actionHandler;dismiss();if(handler)handler();});return Object.freeze({show,dismiss});})();
       window.AppToast=AppToast;
@@ -1418,13 +1405,13 @@
       }
 
       function applyLanguage(){
-        document.documentElement.lang=language;document.title=language==='ja'?APP_CONFIG.nameJa:APP_CONFIG.name;$('#brandName').textContent=language==='ja'?APP_CONFIG.nameJa:APP_CONFIG.name;$('#footerName').textContent=language==='ja'?APP_CONFIG.nameJa:APP_CONFIG.name;
+        document.documentElement.lang=language;document.title=language==='ja'?APP_CONFIG.nameJa:APP_CONFIG.name;$('#brandName').textContent=language==='ja'?APP_CONFIG.nameJa:APP_CONFIG.name;
         document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});document.querySelectorAll('[data-i18n-title]').forEach(el=>{el.title=t(el.dataset.i18nTitle);});document.querySelectorAll('[data-i18n-aria-label]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.i18nAriaLabel));});document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{el.placeholder=t(el.dataset.i18nPlaceholder);});
         const languageButton=$('#languageButton');
         const languageTarget=language==='ja'?'英語に切り替え':'Switch to Japanese';
         languageButton.textContent=language==='ja'?'EN':'JA';
         languageButton.setAttribute('aria-label',languageTarget);languageButton.title=languageTarget;
-        render();
+        render(false);
       }
       function updateCounts(){
         const activeItems=state.items.filter(item=>!item.archived),checked=activeItems.filter(item=>item.status==='checked-out').length,activeBorrowers=borrowersWithOutstanding().length,available=activeItems.filter(item=>item.status==='available').length;
@@ -1519,8 +1506,13 @@
         const root=$('#outstandingBoard');root.replaceChildren();const borrowers=borrowersWithOutstanding();
         if(!borrowers.length){
           const complete=document.createElement('div');complete.className='board-complete';
-          const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.9');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.setAttribute('cx','12');circle.setAttribute('cy','12');circle.setAttribute('r','9');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','m8 12 2.6 2.6L16.5 9');svg.append(circle,path);
-          const title=document.createElement('strong');title.textContent=t('allReturnedTitle');const body=document.createElement('p');body.textContent=t('allReturnedBody');const button=document.createElement('button');button.className='button primary';button.type='button';button.dataset.boardStartCheckout='1';button.textContent=t('startCheckout');complete.append(svg,title,body,button);root.append(complete);return;
+          const hasEquipment=state.items.some(item=>!item.archived),hasLoans=state.events.some(event=>event.type==='checkout');
+          const title=document.createElement('strong');title.textContent=t(!hasEquipment?'noEquipmentYet':hasLoans?'allReturnedTitle':'readyTitle');
+          const body=document.createElement('p');body.textContent=t(!hasEquipment?'noEquipmentHint':hasLoans?'allReturnedBody':'readyHint');
+          const button=document.createElement('button');button.className='button primary';button.type='button';
+          if(hasEquipment){button.dataset.boardStartCheckout='1';button.textContent=t('startCheckout');}
+          else{button.dataset.boardAddItem='1';button.textContent=t('firstEquipment');}
+          complete.append(title,body,button);root.append(complete);return;
         }
         borrowers.forEach(borrower=>{
           const items=checkedOutItemsForBorrower(borrower.borrowerId).slice().sort((a,b)=>String(a.currentCheckoutAt||'').localeCompare(String(b.currentCheckoutAt||'')));
@@ -1558,7 +1550,7 @@
           row.append(time,main,actions);root.append(row);
         });
       }
-      function render(){$('#boardName').value=state.board.name;updateCounts();renderOutstandingBoard();renderCheckout();renderReturn();renderHistory();renderBatchPreview();renderItems();renderBorrowers();renderStorageStatus();schedulePersist();}
+      function render(save=true){$('#boardName').value=state.board.name;updateCounts();renderOutstandingBoard();renderCheckout();renderReturn();renderHistory();renderBatchPreview();renderItems();renderBorrowers();renderStorageStatus();if(save)schedulePersist();}
       function trimmedValue(selector){return $(selector).value.trim();}
 
       $('#boardName').addEventListener('input',event=>{state.board.name=event.currentTarget.value;state.board.updatedAt=new Date().toISOString();schedulePersist();});
@@ -1577,10 +1569,15 @@
       $('#checkoutBorrowerSuggestions').addEventListener('click',event=>{const existing=event.target.closest('[data-checkout-borrower-id]');if(existing){const b=borrowerById(existing.dataset.checkoutBorrowerId);if(!b)return;checkoutState.selectedBorrowerId=b.borrowerId;$('#checkoutBorrowerQuery').value=b.name;renderCheckout();return;}const create=event.target.closest('[data-new-checkout-borrower]');if(create){const name=String(create.dataset.newCheckoutBorrower||'').trim();if(!name)return;const now=new Date().toISOString();const b={borrowerId:createId('borrower'),name,note:'',archived:false,createdAt:now,updatedAt:now};state.borrowers.push(b);checkoutState.selectedBorrowerId=b.borrowerId;$('#checkoutBorrowerQuery').value=b.name;render();showToast(t('borrowerAdded'));}});
       $('#checkoutButton').addEventListener('click',()=>{const borrower=borrowerById(checkoutState.selectedBorrowerId);if(!borrower){$('#checkoutBorrowerQuery').focus();return;}const selected=state.items.filter(item=>checkoutState.selectedItemIds.has(item.itemId)&&!item.archived&&item.status==='available');if(!selected.length){renderCheckout();return;}const now=new Date().toISOString(),itemIds=selected.map(item=>item.itemId),eventRecord={eventId:createId('event'),type:'checkout',borrowerId:borrower.borrowerId,itemIds,timestamp:now,note:''};selected.forEach(item=>{item.status='checked-out';item.currentBorrowerId=borrower.borrowerId;item.currentCheckoutAt=now;item.updatedAt=now;});state.events.push(eventRecord);checkoutState.selectedItemIds.clear();checkoutState.selectedBorrowerId=null;$('#checkoutBorrowerQuery').value='';$('#checkoutItemSearch').value='';render();showUndoToast(checkoutMessage(borrower.name,selected.length),eventRecord.eventId);$('#checkoutBorrowerQuery').focus();});
 
+      function goToField(sectionId,fieldId){
+        document.getElementById(sectionId).scrollIntoView({block:'start'});
+        document.getElementById(fieldId)?.focus({preventScroll:true});
+      }
       $('#outstandingBoard').addEventListener('click',event=>{
-        if(event.target.closest('[data-board-start-checkout]')){document.getElementById('checkoutSection').scrollIntoView({behavior:'smooth',block:'start'});requestAnimationFrame(()=>$('#checkoutBorrowerQuery').focus());return;}
+        if(event.target.closest('[data-board-add-item]')){goToField('managementSection','itemName');return;}
+        if(event.target.closest('[data-board-start-checkout]')){goToField('checkoutSection','checkoutBorrowerQuery');return;}
         const all=event.target.closest('[data-board-return-all]');if(all){const borrower=borrowerById(all.dataset.boardReturnAll);if(borrower)commitReturn(borrower,checkedOutItemsForBorrower(borrower.borrowerId));return;}
-        const partial=event.target.closest('[data-board-partial-return]');if(partial){const borrower=borrowerById(partial.dataset.boardPartialReturn);if(!borrower)return;returnState.selectedBorrowerId=borrower.borrowerId;returnState.partialMode=true;returnState.selectedItemIds.clear();returnState.query='';renderReturn();document.getElementById('returnSection').scrollIntoView({behavior:'smooth',block:'start'});requestAnimationFrame(()=>$('#returnItemSearch')?.focus());}
+        const partial=event.target.closest('[data-board-partial-return]');if(partial){const borrower=borrowerById(partial.dataset.boardPartialReturn);if(!borrower)return;returnState.selectedBorrowerId=borrower.borrowerId;returnState.partialMode=true;returnState.selectedItemIds.clear();returnState.query='';renderReturn();goToField('returnSection','returnItemSearch');}
       });
 
       $('#returnBorrowerList').addEventListener('click',event=>{const button=event.target.closest('[data-return-borrower-id]');if(!button)return;returnState.selectedBorrowerId=button.dataset.returnBorrowerId;returnState.partialMode=false;returnState.selectedItemIds.clear();returnState.query='';renderReturn();});
@@ -1611,7 +1608,7 @@
       $('#exportOutstandingCsvButton').addEventListener('click',exportOutstandingCsv);
       $('#exportHistoryCsvButton').addEventListener('click',exportHistoryCsv);
       $('#exportItemsCsvButton').addEventListener('click',exportItemsCsv);
-      $('#restoreBackupButton').addEventListener('click',()=>$('#restoreBackupInput').click());
+      $('#restoreBackupButton').addEventListener('click',()=>{++restoreGeneration;$('#restoreBackupInput').click();});
       $('#restoreBackupInput').addEventListener('change',async event=>{const file=event.currentTarget.files?.[0];event.currentTarget.value='';if(file)await restoreBackupFile(file);});
       $('#resetDataButton').addEventListener('click',resetAllData);
 
@@ -1626,10 +1623,10 @@
       window.addEventListener('pagehide',()=>{if(persistTimer)persistState();});
       $('#languageButton').addEventListener('click',()=>{language=language==='ja'?'en':'ja';saveLanguage();applyLanguage();});
 
-      $('#versionBadge').textContent = 'v' + APP_CONFIG.version;
+      $('#footerVersion').textContent = 'v' + APP_CONFIG.version;
       $('#buildVersion').textContent = APP_CONFIG.version;
-      $('#builtAt').textContent = BUILD_MANIFEST.generatedAtUtc || '—';
-      $('#dependencyCount').textContent = String(BUILD_MANIFEST.dependencies?.length || 0);
+      const buildDate = new Date(BUILD_MANIFEST.generatedAtUtc || NaN);
+      $('#builtAt').textContent = Number.isFinite(buildDate.getTime()) ? buildDate.toISOString().slice(0,16).replace('T',' ') + ' UTC' : '—';
 
       const loadedFromStorage=storageControl.loaded,loadFailed=storageControl.mode==='load-error';
       applyLanguage();

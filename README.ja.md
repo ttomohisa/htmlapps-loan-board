@@ -1,7 +1,5 @@
 # Loan Board / 貸出・返却ボード
 
-ダイアログを開いている間は背景ページのスクロールが止まります。
-
 [![GitHub Pages](https://github.com/ttomohisa/htmlapps-loan-board/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ttomohisa/htmlapps-loan-board/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Single HTML](https://img.shields.io/badge/distribution-single%20HTML-0ea5e9)](https://ttomohisa.github.io/htmlapps-loan-board/)
@@ -40,7 +38,11 @@ GitHub Pagesから最初のHTMLを読み込んだ後、備品・貸出先・貸�
 
 ### 単一HTMLを直接使う
 
-[loan-board.html](loan-board.html) をリポジトリからダウンロードして、最新のChromiumベースブラウザ、Firefox、Safariで開いてください。
+- **配布ZIPを使う場合:** [Releases](https://github.com/ttomohisa/htmlapps-loan-board/releases)からZIPをダウンロードし、展開して `dist/index.html` を開きます。
+- **HTMLだけをダウンロードした場合:** ファイル名にバージョンが入った `.html` をそのまま開きます。
+- **リポジトリを取得した場合:** 直下の `loan-board.html` を開きます。
+
+最新のChromium系ブラウザー、Firefox、Safariで利用できます。HTMLを移動したりブラウザーを変えたりする前に、JSONバックアップを保存してください。
 
 ### 自分でビルドする
 
@@ -55,7 +57,7 @@ GitHub Pagesから最初のHTMLを読み込んだ後、備品・貸出先・貸�
 
 ヘッダーのEN / JAで言語を切り替えます。貸出状態と一部返却の検索・選択は保持されます。
 
-1. ボード名にイベント名や運用名を入力します。
+1. ボード名にイベント名などを入力します。新しいボードでは「備品を登録」を押すと、そのまま最初の備品名を入力できます。未使用のボードは「すべて返却済み」にはなりません。
 2. 「登録・管理」で備品を登録します。多数の同種備品は「連番をまとめて登録」を使えます。
 3. 必要に応じて貸出先を登録します。貸出操作中に新しい貸出先をその場で追加することもできます。
 4. 「貸出」で貸出先と複数の備品を選び、貸出を確定します。
@@ -89,7 +91,7 @@ Board、備品、貸出先、現在の貸出状態、履歴、アーカイブ状
 
 JSONは **Loan Board全体を復元するための形式**です。
 
-復元時はformat、schema、ID、参照関係、貸出状態を確認し、問題がなければ現在のボードを置き換える確認を表示します。
+復元時はformat、schema、ID、参照関係、貸出状態を確認し、問題がなければ現在のボードを置き換える確認を表示します。復元・リセットともに、置き換え先の保存に成功した場合だけ画面を切り替えます。保存できなかったときは元のボードが残り、JSONに書き出せます。
 
 ### CSV
 
@@ -107,6 +109,8 @@ CSVはUTF-8 BOM付き、CRLF、全セルquoteで出力します。ユーザー�
 
 上部の操作ナビから「ボード / 貸出 / 返却 / 履歴 / 登録・管理 / データ」へ移動できます。
 
+日英でタイトルの文字サイズは変わりません。スマートフォンではPC向けの「完全ローカル処理」とフッターを省きます。「？」を開くと、末尾の「アプリ情報」でバージョン、MITライセンス全文、実際のビルド日時（UTC）を確認できます。
+
 狭い画面ではナビやフォームが折り返され、ダイアログは画面下から表示されます。固定の下部バーは使わないため、コンテンツを隠しません。
 
 ![Loan Boardのスマートフォン画面](assets/screenshot-mobile.png)
@@ -116,8 +120,8 @@ CSVはUTF-8 BOM付き、CRLF、全セルquoteで出力します。ユーザー�
 このリポジトリには、standalone HTMLをビルドしてGitHub Pagesへ公開するworkflowが含まれています。
 
 1. **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選択します。
-2. `main` へpushするか、Actionsから **Deploy standalone app to GitHub Pages** を実行します。
-3. repository checkとstandalone buildが成功するとPagesへ公開されます。
+2. レビュー済みPRを `main` にマージします。バージョンを公開せずPagesだけ再デプロイする場合はActionsのPagesワークフローを実行します。
+3. バージョンを上げたマージでは、ビルドとPagesへのデプロイ後、実際の配布ファイルが一致することを確認してタグ・GitHub Releaseを自動作成します。[公開条件と配布物の一覧](https://github.com/ttomohisa/htmlapps-loan-board/blob/main/docs/RELEASING.md)を参照してください。
 
 公開URL:
 
@@ -131,7 +135,7 @@ CSVはUTF-8 BOM付き、CRLF、全セルquoteで出力します。ユーザー�
 ├─ assets/favicon.svg            # favicon / header icon
 ├─ app.config.json               # 名前・version・build設定
 ├─ APP_SPEC.md                   # 仕様
-├─ RELEASE_CHECKLIST.md          # v1.0.0回帰項目
+├─ RELEASE_CHECKLIST.md          # リリース回帰項目
 ├─ build-standalone.bat          # Windows用build入口
 ├─ build-standalone.ps1          # standalone HTML builder
 ├─ scripts/check-repository.ps1  # repository / build検証
@@ -169,11 +173,11 @@ GitHub Pages版ではページを開くためのHTML配信は発生しますが�
 - 自動保存はブラウザーの保存領域を使うため、site data削除、private browsing、`file://` の扱いなどによって利用できなくなる場合があります。
 - 重要な運用ではJSONバックアップを併用してください。
 - CSVからLoan Board全体を復元することはできません。
-- v1.0.0は1台の端末で行う短期貸出を主な対象としています。
+- 1台の端末で行う短期貸出を主な対象としています。
 
 ## 使用ライブラリ
 
-v1.0.0のアプリruntimeは外部ライブラリを使用していません。ブラウザーAPIとsystem fontを直接利用します。
+アプリ本体は外部ライブラリを使用していません。ブラウザーAPIとsystem fontを直接利用します。
 
 詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を確認してください。
 

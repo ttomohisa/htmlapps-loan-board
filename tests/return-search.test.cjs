@@ -136,7 +136,7 @@ test('archive recovery fix leaves missing references and archived checked-out it
 });
 test('corrupt autosave remains protected and empty storage opens safely', () => {
   const h = harness({ raw: 'invalid json' }); h.api.persistState(); assert.equal(h.api.storageControl.blocked, true); assert.equal(h.storage.get('loan-board:state:v1'), 'invalid json'); assert.equal(h.writes.length, 0);
-  const empty = harness({ initial: null }); assert.equal(empty.api.state.items.length, 0); assert(empty.get('#outstandingBoard').textContent.includes(empty.api.t('allReturnedTitle')));
+  const empty = harness({ initial: null }); assert.equal(empty.api.state.items.length, 0); assert(empty.get('#outstandingBoard').textContent.includes(empty.api.t('noEquipmentYet')));
 });
 test('query and selection are absent from schema-v1 backups and reload', () => {
   const h = harness(); h.open(); h.select('radio-1'); h.search('RAD'); const saved = h.api.backupEnvelope(); assert.equal(saved.schemaVersion, 1); assert.deepEqual(Object.keys(saved.data).sort(), ['board', 'borrowers', 'events', 'items']);
@@ -209,16 +209,16 @@ for (const appVersion of [undefined, '9.8.7']) {
     const before = JSON.stringify(h.api.state);
     for (const language of ['ja', 'en', 'ja']) {
       if (h.document.documentElement.lang !== language) h.get('#languageButton').click();
-      assert.equal(h.get('#versionBadge').textContent, 'v' + version);
+      assert.equal(h.get('#versionBadge'), null);
       assert.equal(h.get('#buildVersion').textContent, version);
-      assert.equal(h.get('[data-i18n="milestoneStatus"]').textContent, 'v' + version);
-      assert.equal(h.api.t('devNotice'), 'v' + version + (language === 'ja' ? ' 正式版' : ' stable release'));
+      assert.equal(h.get('#footerVersion').textContent, 'v' + version);
       assert.equal(JSON.stringify(h.api.state), before);
     }
   });
 }
 
-test('release badge markup cannot flash a stale hard-coded version before initialization', () => {
-  assert.equal(html.match(/id="versionBadge">([^<]*)<\/span>/)?.[1], '');
-  assert.equal(html.match(/data-i18n="milestoneStatus">([^<]*)<\/span>/)?.[1], '');
+test('version appears in Help and desktop footer, not in the header or board', () => {
+  assert.doesNotMatch(html, /id="versionBadge"|data-i18n="milestoneStatus"/);
+  assert.match(html, /id="footerVersion"/);
+  assert.match(html, /id="buildVersion"/);
 });

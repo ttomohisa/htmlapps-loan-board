@@ -4,7 +4,7 @@
 
 - **Name:** Loan Board / 貸出・返却ボード
 - **English helper:** Equipment Checkout & Return
-- **Version:** v1.0.4
+- **Version:** v1.1.0
 - **Status:** Stable Release
 - **Purpose:** 誰に何を貸していて、何がまだ返ってきていないかを1台の端末で管理する。
 - **Primary outcome:** **未返却 0** を明確に確認できること。
@@ -96,7 +96,7 @@
 - Japanese / English
 - 言語ボタンは日本語UIで切替先 `EN`、英語UIで `JA` を表示し、`aria-label` / `title` はそれぞれ `英語に切り替え` / `Switch to Japanese`。
 - JA→EN→JAでも貸出状態・一部返却の検索・備品IDによる選択を保持。
-- プライバシー表示 `完全ローカル処理` / `Fully local processing` と隣接するHelpを維持。
+- PCでは操作ナビの右に従来の盾付き「完全ローカル処理」を置き、スマートフォンは補足表示と情報フッターを省く。
 - desktop / tablet / smartphone
 - operation navigation
 - 320px minimum layout target
@@ -302,6 +302,11 @@ Native modal dialogs lock background page scrolling while open. Existing Help an
 
 Item and borrower editors keep their header and actions outside the shrinkable fields scroller on short screens. Their existing form validation and save/cancel semantics are unchanged.
 
-## Shared phone layout
+## v1.1.0 ledger and shared shell
 
-- Hide only the informational footer at the existing 620px phone breakpoint; preserve functional controls and canonical Fully local processing wording. Move unchanged build metadata to the final Help content, retaining IDs and existing visibility conditions.
+- A fresh or all-archived board links directly to equipment registration; equipment without checkout history links to the first checkout; a completed loan session shows all returned. Each shortcut focuses its target field.
+- Board name and three live counts share one row on desktop; borrower-grouped outstanding rows retain full and partial return actions. Six section anchors, file picker and native editing/confirmation controls remain usable at 320px.
+- The header has a single localized app title, the canonical icon, EN/JA, and Help, without a version badge. On short touch landscapes as well as narrow phones, omit the privacy label and informational footer; desktop keeps them.
+- At the end of Help, a native disclosure lists version, MIT license including the complete text, and UTC date/time from the build manifest. Escape, backdrop, and close button all dismiss Help and return focus to its opener.
+- Restore and reset replace the saved envelope with one write, before changing the active board. On failure, preserve current data, selections, and the old stored value. Older asynchronous file reads cannot replace a later file or a reset. No changes to schema v1, local storage keys, JSON or CSV formats.
+- See [release workflow](docs/RELEASING.md) for the tag, release, and Pages conditions.
