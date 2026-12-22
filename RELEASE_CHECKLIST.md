@@ -1,6 +1,6 @@
-# Loan Board v1.0.0 Release Checklist
+# Loan Board Release Checklist
 
-This checklist is the final regression matrix for Loan Board v1.0.0.
+This checklist is the final regression matrix for Loan Board.
 
 ## Automated checks
 
@@ -55,7 +55,7 @@ This checklist is the final regression matrix for Loan Board v1.0.0.
 
 ## Desktop — English
 
-- [ ] header / hero / operation navigation
+- [ ] header / six section links / new-board registration shortcut
 - [ ] Checkout / Return / History terminology
 - [ ] empty and completion states
 - [ ] dialogs
@@ -157,7 +157,7 @@ Verify:
 ## Release documentation
 
 - [ ] `app.config.json` version
-- [ ] header version badge
+- [ ] version absent from header and desk; About and desktop footer use the app version
 - [ ] APP_SPEC
 - [ ] README Japanese
 - [ ] README English
@@ -168,3 +168,19 @@ Verify:
 - [ ] favicon
 - [ ] root standalone HTML
 - [ ] release tag / release notes
+
+
+## Safe board replacement and release
+
+- [ ] Cancel a restore and a reset: current data and pending selections stay unchanged.
+- [ ] Reject a storage write during restore and reset: no success notice, old data remains after reload.
+- [ ] Select another backup while an earlier read is pending: only the latest file may be applied.
+- [ ] Check first registration, ready for checkout, and returned states in both languages at 320px.
+- [ ] Check About's build UTC and offline MIT text, and phone landscape with six reachable navigation links.
+- [ ] After a version-increasing merge, verify tag SHA, downloadable Release files and live GitHub Pages as in [RELEASING](docs/RELEASING.md).
+
+- [ ] Create a kit, select it with a keyboard, and verify exactly its available IDs are checked out.
+- [ ] Verify a held, checked-out, archived or missing member blocks kit selection / submission.
+- [ ] Return one flagged item and one normal item; verify the held item is not available or outstanding.
+- [ ] Verify undo of a held return, clearing a hold, CSV statuses and backup/restoration.
+- [ ] Reload and restore a schema-1 board, then save and restore schema 2.

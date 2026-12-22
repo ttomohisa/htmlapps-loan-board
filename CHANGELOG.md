@@ -1,19 +1,23 @@
 # Changelog
 
+## 1.1.0 - 2026-12-23
+
+- Save frequently borrowed equipment as a checkout kit. All members must be available before it can be selected or lent.
+- Mark individual returned items for inspection. Keep them out of checkout until explicitly cleared; preserve the return and clearance in history and exports.
+- Read earlier local saves and schema-1 backups. New saves and backups use schema 2 to retain kits and inspection state.
+- Replace the cluster of framed data buttons with quieter Backup, CSV, and Reset groups; keep the phone file picker and reset confirmation.
+
+- Put the loan ledger first: compact section links, plain equipment rows, desktop totals beside the board name, and touch-friendly controls. New boards lead to registration instead of reporting that everything was returned.
+- Align the bilingual header, help and desktop footer with Browser Kitty. Move version, offline MIT text and actual UTC build time into Help. Keep the offline file picker and all existing loan actions.
+- Keep the previous board when a restore or reset cannot be saved. Ignore an older file read after another file choice or reset, without changing schema-v1 data.
+- Publish a versioned tag and release from a verified main build after checking the deployed Pages bytes; see [release conditions](docs/RELEASING.md).
+
 ## 1.0.4 - 2026-10-27
 
 - Keep the header version badge visible at narrow widths by truncating only the app title.
 - Remove redundant language-switching instructions from Japanese and English Help. Preserve the adjacent state-retention, accessibility, and dialog guidance where present.
 
 
-## Unreleased
-
-- Hide only the informational footer at the existing 620px phone breakpoint; preserve functional controls and canonical Fully local processing wording. Move unchanged build metadata to the final Help content, retaining IDs and existing visibility conditions.
-
-
-- Clarify Japanese and English help by removing internal layout, implementation, and audit commentary while preserving usage guidance and cautions.
-
-All notable Loan Board changes are recorded here.
 
 ## 1.0.3 - 2026-10-11
 
@@ -28,7 +32,7 @@ All notable Loan Board changes are recorded here.
 - Normalize the canonical app icon to `#16624f` with exact 25% background corner radii, preserving existing artwork and padding.
 - Keep the app header, favicon, and generated standalone variants synchronized.
 
-## [Unreleased]
+## Earlier changes (previously undated)
 
 ### Added
 - Search equipment names, categories, and codes while choosing a partial return, scoped to the selected borrower's current loans.
