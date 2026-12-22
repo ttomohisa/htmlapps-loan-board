@@ -132,14 +132,16 @@ async function run(browser, locale, width) {
     const backup = await download('#downloadBackupButton');
     assert.match(backup.name,/\.json$/);
     const envelope = JSON.parse(backup.bytes);
-    assert.equal(envelope.schemaVersion,1);
+    assert.equal(envelope.schemaVersion,2);
     assert.deepEqual(envelope.data,undone);
 
     // Invalid/cancelled/old-format restores, then return the remaining equipment.
     await replace(Buffer.from('not JSON'));
     await page.waitForFunction(() => /not a valid|有効なJSONバックアップではありません/i.test(document.querySelector('#appToastMessage').textContent));
     assert.equal((await saved()).data.items.length,2);
-    const old = {...envelope, appVersion:'1.0.4', data:{...envelope.data, board:{...envelope.data.board,name:'Restored training board'}}};
+    const {kits: unusedV2Kits, ...v1Data}=envelope.data;
+    v1Data.events=v1Data.events.map(({inspectionItemIds: unusedV2Inspections,...event})=>event);
+    const old = {...envelope, schemaVersion:1, appVersion:'1.0.4', data:{...v1Data, board:{...v1Data.board,name:'Restored training board'}}};
     const oldBytes=Buffer.from(JSON.stringify(old));
     await replace(oldBytes,false);
     assert.equal(await $('#boardName').inputValue(),'Synthetic equipment desk');
@@ -153,6 +155,8 @@ async function run(browser, locale, width) {
     await page.reload();
     assert.equal(await $('#boardName').inputValue(),'Restored training board');
     await held(2);
+    assert.equal((await saved()).schemaVersion,2);
+    assert.deepEqual((await saved()).data.kits,[]);
     await $('[data-board-return-all]').click();
     await held(0);
     assert.equal((await flush(4)).events[3].type,'return');

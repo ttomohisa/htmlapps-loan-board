@@ -5,7 +5,7 @@
 3. Open browser developer tools and clear the Network panel.
 4. Enable offline mode or disconnect the device.
 5. Reload the local HTML.
-6. Register equipment, check out two items, return one, and reload. Verify the remaining item is still assigned to the borrower.
+6. Register equipment, check out two items, return one, and reload. Verify the remaining item is still assigned to the borrower. Save both items as a kit, then mark one for inspection at return and confirm the kit is blocked until inspection is cleared.
 7. Confirm there is no failed external resource request and no console error.
 8. Export the three CSVs and a JSON backup. Confirm the board name in their filenames and the outstanding item and history in their contents.
 9. Cancel a restore without changing the active board. Restore the valid backup. Select another file before an earlier read finishes; check that the newer file wins.

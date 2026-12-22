@@ -2,6 +2,11 @@
 
 ## 1.1.0 - 2026-12-23
 
+- Save frequently borrowed equipment as a checkout kit. All members must be available before it can be selected or lent.
+- Mark individual returned items for inspection. Keep them out of checkout until explicitly cleared; preserve the return and clearance in history and exports.
+- Read earlier local saves and schema-1 backups. New saves and backups use schema 2 to retain kits and inspection state.
+- Replace the cluster of framed data buttons with quieter Backup, CSV, and Reset groups; keep the phone file picker and reset confirmation.
+
 - Put the loan ledger first: compact section links, plain equipment rows, desktop totals beside the board name, and touch-friendly controls. New boards lead to registration instead of reporting that everything was returned.
 - Align the bilingual header, help and desktop footer with Browser Kitty. Move version, offline MIT text and actual UTC build time into Help. Keep the offline file picker and all existing loan actions.
 - Keep the previous board when a restore or reset cannot be saved. Ignore an older file read after another file choice or reset, without changing schema-v1 data.

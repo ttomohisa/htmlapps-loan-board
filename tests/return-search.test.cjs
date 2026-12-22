@@ -138,9 +138,9 @@ test('corrupt autosave remains protected and empty storage opens safely', () => 
   const h = harness({ raw: 'invalid json' }); h.api.persistState(); assert.equal(h.api.storageControl.blocked, true); assert.equal(h.storage.get('loan-board:state:v1'), 'invalid json'); assert.equal(h.writes.length, 0);
   const empty = harness({ initial: null }); assert.equal(empty.api.state.items.length, 0); assert(empty.get('#outstandingBoard').textContent.includes(empty.api.t('noEquipmentYet')));
 });
-test('query and selection are absent from schema-v1 backups and reload', () => {
-  const h = harness(); h.open(); h.select('radio-1'); h.search('RAD'); const saved = h.api.backupEnvelope(); assert.equal(saved.schemaVersion, 1); assert.deepEqual(Object.keys(saved.data).sort(), ['board', 'borrowers', 'events', 'items']);
-  const restored = harness({ initial: JSON.parse(JSON.stringify(saved.data)) }); assert.equal(restored.api.ui.query, ''); assert.equal(restored.api.ui.selectedItemIds.size, 0); assert.equal(restored.api.ui.selectedBorrowerId, null);
+test('query and selection are absent from schema-v2 backups and reload', () => {
+  const h = harness(); h.open(); h.select('radio-1'); h.search('RAD'); const saved = h.api.backupEnvelope(); assert.equal(saved.schemaVersion, 2); assert.deepEqual(Object.keys(saved.data).sort(), ['board', 'borrowers', 'events', 'items', 'kits']); assert.deepEqual(Array.from(saved.data.kits), []);
+  const restored = harness({ raw: JSON.stringify({ ...saved, format: 'browser-kitty-loan-board-state' }) }); assert.equal(restored.api.ui.query, ''); assert.equal(restored.api.ui.selectedItemIds.size, 0); assert.equal(restored.api.ui.selectedBorrowerId, null);
 });
 test('CSV remains all outstanding/all history with BOM, CRLF, escaped quotes and formula protection', async () => {
   const h = harness({ initial: data(true) }); h.open(); h.search('none'); h.api.exportOutstandingCsv(); h.api.exportHistoryCsv();
@@ -221,4 +221,30 @@ test('version appears in Help and desktop footer, not in the header or board', (
   assert.doesNotMatch(html, /id="versionBadge"|data-i18n="milestoneStatus"/);
   assert.match(html, /id="footerVersion"/);
   assert.match(html, /id="buildVersion"/);
+});
+
+test('an inspection clearance blocks stale Undo only for an affected return', () => {
+  const base = data();
+  const alpha = base.items[0], beta = base.items[1];
+  const clear = item => {
+    item.status = 'available';
+    item.currentBorrowerId = null;
+    item.currentCheckoutAt = null;
+  };
+  clear(alpha);clear(beta);
+  const asEvent = (id,item,flagged) => ({
+    eventId: id,type: 'return',borrowerId: 'a',itemIds: [item.itemId],timestamp: stamp,
+    itemSnapshots: [{itemId:item.itemId,checkoutAt:stamp}],inspectionItemIds: flagged?[item.itemId]:[],note: ''
+  });
+  const returnAlpha = asEvent('return-alpha',alpha,true);
+  const returnBeta = asEvent('return-beta',beta,false);
+  const clearAlpha = {eventId:'inspection-clear-alpha',type:'inspection-cleared',borrowerId:null,itemIds:[alpha.itemId],timestamp:stamp,note:''};
+  const loaded = events => harness({raw:JSON.stringify({...envelope({...base,events,kits:[]}),schemaVersion:2})});
+  const same=loaded([...base.events,returnAlpha,clearAlpha]);
+  assert.equal(same.api.undoEvent('return-alpha'),false,'clearing the same item makes the return incompatible');
+  assert.equal(same.api.state.items.find(i=>i.itemId===alpha.itemId).status,'available');
+  const different=loaded([...base.events,returnAlpha,returnBeta,clearAlpha]);
+  assert.equal(different.api.undoEvent('return-beta'),true,'clearing another item does not consume an unrelated Undo');
+  assert.equal(different.api.state.items.find(i=>i.itemId===alpha.itemId).status,'available');
+  assert.equal(different.api.state.items.find(i=>i.itemId===beta.itemId).currentCheckoutAt,stamp);
 });

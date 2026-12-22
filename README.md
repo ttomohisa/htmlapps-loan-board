@@ -19,6 +19,8 @@ GitHub Pages delivers the initial HTML. After it loads, equipment, borrowers, lo
 ## Features
 
 - **See who still has equipment** — The outstanding board groups currently checked-out items by borrower.
+- **Reuse checkout kits** — Save the equipment you lend together. The kit lists any items already out, held for inspection, archived, or missing; a partial kit is never selected.
+- **Set aside items for inspection** — Mark individual items when recording a return. They no longer count as outstanding, but stay out of checkout until marked inspected on the board.
 - **Check out multiple items at once** — Choose a borrower and several available items in one operation.
 - **Return everything or only what came back** — Search partial-return items by name, category, or code. Selections stay selected when hidden by the search, with a visible hidden-selection count.
 - **Work toward a clear outstanding-zero state** — The board shows a distinct completion state when everything has been returned.
@@ -65,6 +67,14 @@ Use EN / JA in the header to switch languages. Loans and partial-return search a
 6. Return everything at once or select only the items that came back. In partial return, search within that borrower’s current loans; the Return button includes all selected items, even those hidden by the search. Changing borrower or cancelling clears the search and selection.
 7. Finish by confirming that the outstanding count is zero.
 
+### Checkout kits
+
+Check at least two available items, open **Checkout kits**, enter a name, and press **Save selected items as a kit**. Later, **Select this kit** replaces the current selection with the exact saved set. If a member is unavailable, the kit lists why and cannot be selected. To borrow individual items instead, clear the kit selection and choose them manually. Deleting a kit does not change the equipment or its loan history.
+
+### Items that need inspection
+
+Under **Return**, select the borrower and check **Mark for inspection** beside each returned item that needs attention. To return only some items, also select which ones are being returned; nothing happens to items that are not returned. In **Board → Needs inspection**, choose **Mark as inspected** to make an item available again. Quick **Return all** on the Board remains a normal return. Undoing a return restores the original checkout, including its time, and removes the inspection hold.
+
 ### Undo
 
 Immediately after checkout or return, the latest compatible operation can be undone.
@@ -83,13 +93,13 @@ If a restored backup contains an archived borrower with outstanding loans, those
 
 ### Browser autosave
 
-Board, equipment, borrowers, current loan state, history, and archive state are automatically saved in this browser.
+Board, equipment, borrowers, current loan state, history, kits, inspection holds, and archive state are automatically saved in this browser.
 
 If stored data is malformed, Loan Board does not automatically overwrite it with an empty state. Restore a JSON backup or explicitly reset to a new board.
 
 ### JSON backup
 
-JSON is the **full-state restore format**.
+JSON is the **full-state restore format**. Loan Board 1.1.0 reads the autosave and JSON backups from earlier versions (schema 1). New saves use schema 2 to preserve kits and inspection holds. Older versions cannot read the new format, so retain the original schema-1 backup if you need to go back.
 
 Restore validates the backup format, schema, IDs, references, and loan state before asking for confirmation to replace the current board. The replacement is saved before the view changes. If storage rejects a restore or reset, the current board stays in place; you can still export it as JSON.
 
@@ -102,6 +112,8 @@ Three exports are available:
 - Equipment CSV
 
 CSV uses UTF-8 with BOM, CRLF line endings, and quoted cells. User-entered values beginning with formula-triggering characters such as `=`, `+`, `-`, or `@` are protected before export.
+
+The equipment CSV lists **Needs inspection** as a separate status. The history CSV records which returned items were tagged and when a hold was cleared. Pending inspection items do not appear in the outstanding CSV.
 
 **CSV is for review and analysis, not complete Loan Board restoration.**
 
