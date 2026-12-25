@@ -325,3 +325,11 @@ Item and borrower editors keep their header and actions outside the shrinkable f
 - At the end of Help, a native disclosure lists version, MIT license including the complete text, and UTC date/time from the build manifest. Escape, backdrop, and close button all dismiss Help and return focus to its opener.
 - Restore and reset replace the saved envelope with one write, before changing the active board. On failure, preserve current data, selections, and the old stored value. Older asynchronous file reads cannot replace a later file or a reset. Schema-1 saves and JSON can be imported from the existing key. Schema 2 adds kit and inspection data. CSV preserves the existing columns and appends an inspection marker to the history report.
 - See [release workflow](docs/RELEASING.md) for the tag, release, and Pages conditions.
+
+## 保存版のアプリ情報
+
+- ヘッダーにはアプリ名、言語切替、ヘルプを置く。バージョン、本体ライセンス、GitHubリンクはPCのフッターに置き、幅820px以下ではこのフッターを隠す。編集や保存に使う操作は引き続き表示する。
+- ヘルプの末尾には、最初は閉じた「アプリ情報」を置く。版、生成日時（UTC）、本体ライセンスの原文、ソースコードの入手先をオフラインで参照できるようにする。
+- バージョン情報のコピーには公開情報だけを含める。入力内容とファイル名を除き、クリップボードが使えない場合は手動でコピーできるようにする。
+- 配布する依存物を変更するときは著作権表示、原文、変更表示、ソース提供条件を確認する。`src/app-info.json` の同梱文書とハッシュを確認し、`scripts/expand-app-info.ps1` でビルド時に組み込む。
+- 保存したHTMLをネットワークのない状態で開き、日英の切り替え、狭い幅での操作、ライセンスの末尾、キーボード操作、ヘルプを閉じた後のフォーカスを確認する。

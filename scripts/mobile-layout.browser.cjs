@@ -37,8 +37,8 @@ async function screen(page,language,width,height,file) {
     if(widths.length>1)await page.setViewportSize({width:w,height:w===844?390:height});
     await settle(w);
     const shortTouch=await page.evaluate(()=>matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:500px) and (max-width:960px)').matches);
-    const showInfo=w>bp && !shortTouch;
-    assert.equal(await $('body > footer').isVisible(),showInfo,label+': desktop footer');
+    const showInfo=w>820 && !shortTouch;
+    assert.equal(await $('body > footer').isVisible(),page.viewportSize().width > 820,label+': desktop footer');
     assert.equal(await $('.local-badge').isVisible(),showInfo,label+': fully local badge');
   }
   const typography=()=>$('#brandName').evaluate(e=>{
