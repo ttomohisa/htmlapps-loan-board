@@ -208,3 +208,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.1.1
 
 Heading levels now follow the structure of the workspace for easier navigation. The file picker now uses the same accessible name as the restore backup button.
+
+## v1.1.2
+
+If another tab changed the board, autosave, restore and reset stop before overwriting it. A warning lets you download a JSON copy of your edits.

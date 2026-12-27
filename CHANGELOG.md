@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 - 2026-12-28
+
+- If another tab changed the board, autosave, restore and reset stop before overwriting it. A warning lets you download a JSON copy of your edits.
+
 ## 1.1.1 - 2026-12-27
 
 - Heading levels now follow the structure of the workspace for easier navigation. The file picker now uses the same accessible name as the restore backup button.
