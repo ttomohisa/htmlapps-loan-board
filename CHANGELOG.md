@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-27
+
+- Heading levels now follow the structure of the workspace for easier navigation. The file picker now uses the same accessible name as the restore backup button.
+
 ## Unreleased
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.

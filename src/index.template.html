@@ -154,7 +154,7 @@
     .outstanding-board-head {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 12px;
     }
-    .outstanding-board-head h3 { margin: 0; font-size: 18px; }
+    .outstanding-board-head h2 { margin: 0; font-size: 18px; }
     .outstanding-board-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
     .outstanding-list { display: grid; gap: 12px; }
     .outstanding-group { min-width: 0; border-top: 1px solid var(--line); }
@@ -184,7 +184,7 @@
       padding: 18px 18px 14px; border-bottom: 1px solid var(--line);
     }
     .panel-tally { display: inline-flex; align-items: baseline; gap: .4em; font-size: 12px; color: var(--muted); }
-    .panel-head h3 { margin: 0; font-size: 18px; }
+    .panel-head h2 { margin: 0; font-size: 18px; }
     .panel-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
     .count-badge { flex: 0 0 auto; min-width: 22px; text-align: center; color: var(--muted); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
     .panel-body { padding: 18px; }
@@ -394,7 +394,7 @@
     .storage-status-copy p { margin: 0; color: var(--muted); }
     .storage-status.error .storage-status-copy strong, .storage-status.error .storage-status-copy p { color: var(--warning); }
     .data-group { min-width: 0; display: grid; gap: 8px; }
-    .data-group-head h4 { margin: 0; font-size: 15px; }
+    .data-group-head h3 { margin: 0; font-size: 15px; }
     .data-group-head p, .data-note { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
     .data-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
     .data-actions .button, .data-shell .text-action { min-width: 44px; min-height: 44px; font-size: 14px; }
@@ -618,7 +618,7 @@
     .inspection-mark:has(input:checked) { color: var(--warning); }
     .inspection-controls { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
     #inspectionSection { scroll-margin-top: calc(var(--header-height) + 12px); }
-    .inspection-controls h3 { margin: 0; font-size: 17px; }
+    .inspection-controls h2 { margin: 0; font-size: 17px; }
     .inspection-controls p { margin: 6px 0 10px; color: var(--muted); font-size: 13px; }
     .inspection-item { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; padding: 5px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
     .inspection-item small { display: block; color: var(--muted); margin-top: 3px; }
@@ -788,13 +788,13 @@
       <div class="outstanding-board">
         <div class="outstanding-board-head">
           <div>
-            <h3 data-i18n="outstandingBoardTitle">未返却ボード</h3>
+            <h2 data-i18n="outstandingBoardTitle">未返却ボード</h2>
 
           </div>
         </div>
           <div class="outstanding-list" id="outstandingBoard" aria-live="polite"></div>
         <section class="inspection-controls" id="inspectionSection" aria-labelledby="inspectionTitle" hidden>
-            <h3 id="inspectionTitle" tabindex="-1"><span data-i18n="needsInspection">要点検</span> <span id="inspectionCount">0</span></h3>
+            <h2 id="inspectionTitle" tabindex="-1"><span data-i18n="needsInspection">要点検</span> <span id="inspectionCount">0</span></h2>
             <p data-i18n="inspectionHint">返却済みですが、点検が終わるまで貸し出せません。</p>
             <div id="inspectionList"></div>
         </section>
@@ -803,7 +803,7 @@
 
     <section class="shell checkout-shell" id="checkoutSection" aria-labelledby="checkoutTitle">
       <div class="panel-head">
-        <div><h3 id="checkoutTitle" data-i18n="checkoutTitle">貸し出す</h3></div>
+        <div><h2 id="checkoutTitle" data-i18n="checkoutTitle">貸し出す</h2></div>
         <span class="panel-tally"><span data-i18n="availableLabel">利用可能</span><strong id="availableCheckoutCount">0</strong></span>
       </div>
       <div class="checkout-body">
@@ -850,7 +850,7 @@
 
     <section class="shell return-shell" id="returnSection" aria-labelledby="returnTitle">
       <div class="panel-head">
-        <div><h3 id="returnTitle" data-i18n="returnTitle">返却する</h3></div>
+        <div><h2 id="returnTitle" data-i18n="returnTitle">返却する</h2></div>
         <span class="panel-tally"><span data-i18n="outstandingCountLabel">未返却</span><strong id="returnCheckedOutCount">0</strong></span>
       </div>
       <div class="return-body">
@@ -867,7 +867,7 @@
     <section class="shell history-shell" id="historySection" aria-labelledby="historyTitle">
       <div class="panel-head">
         <div>
-          <h3 id="historyTitle" data-i18n="historyTitle">履歴</h3>
+          <h2 id="historyTitle" data-i18n="historyTitle">履歴</h2>
 
         </div>
         <span class="count-badge" id="historyCount" aria-hidden="true">0</span>
@@ -904,7 +904,7 @@
       <section class="shell panel" aria-labelledby="itemsTitle">
         <div class="panel-head">
           <div>
-            <h3 id="itemsTitle" data-i18n="itemsTitle">備品</h3>
+            <h2 id="itemsTitle" data-i18n="itemsTitle">備品</h2>
 
           </div>
           <span class="count-badge" id="itemPanelCount" aria-hidden="true">0</span>
@@ -981,7 +981,7 @@
         </div>
       </section>
       <section class="shell panel" aria-labelledby="borrowersTitle">
-        <div class="panel-head"><div><h3 id="borrowersTitle" data-i18n="borrowersTitle">貸出先</h3></div><span class="count-badge" id="borrowerPanelCount" aria-hidden="true">0</span></div>
+        <div class="panel-head"><div><h2 id="borrowersTitle" data-i18n="borrowersTitle">貸出先</h2></div><span class="count-badge" id="borrowerPanelCount" aria-hidden="true">0</span></div>
         <div class="panel-body">
           <form class="form-grid" id="borrowerForm">
             <label class="field" for="borrowerName"><span class="field-label" data-i18n="borrowerNameLabel">名前 / 班名 *</span><input class="input" id="borrowerName" name="borrowerName" type="text" maxlength="120" required autocomplete="off" data-i18n-placeholder="borrowerNamePlaceholder" placeholder="警備1班"></label>
@@ -994,7 +994,7 @@
     </div>
     <section class="shell data-shell" id="dataSection" aria-labelledby="dataTitle">
       <div class="panel-head">
-        <h3 id="dataTitle" data-i18n="dataTitle">データ管理</h3>
+        <h2 id="dataTitle" data-i18n="dataTitle">データ管理</h2>
         <div class="storage-status" id="storageStatus" role="status" aria-live="polite">
           <span class="storage-status-dot" aria-hidden="true"></span>
           <div class="storage-status-copy">
@@ -1006,13 +1006,13 @@
       <div class="data-body">
         <div class="data-group">
           <div class="data-group-head">
-            <h4 data-i18n="backupGroupTitle">バックアップ / 復元</h4>
+            <h3 data-i18n="backupGroupTitle">バックアップ / 復元</h3>
             <p data-i18n="backupGroupLead">備品・貸出先・履歴をまとめて保存します。</p>
           </div>
           <div class="data-actions">
             <button class="button primary" id="downloadBackupButton" type="button" data-i18n="downloadBackup">JSONバックアップを保存</button>
             <button class="text-action" id="restoreBackupButton" type="button" data-i18n="restoreBackup">JSONバックアップから復元</button>
-            <input class="sr-only" id="restoreBackupInput" type="file" tabindex="-1" accept=".json,application/json">
+            <input class="sr-only" id="restoreBackupInput" aria-labelledby="restoreBackupButton" type="file" tabindex="-1" accept=".json,application/json">
           </div>
           <div class="data-file-name" id="restoreFileName" hidden></div>
           <p class="replacement-error" id="replacementError" data-i18n="replaceFailed" role="status" hidden>新しい内容を保存できなかったため、ボードは変更していません。</p>
@@ -1021,7 +1021,7 @@
 
         <div class="data-group">
           <div class="data-group-head">
-            <h4 data-i18n="csvGroupTitle">CSV出力</h4>
+            <h3 data-i18n="csvGroupTitle">CSV出力</h3>
             <p data-i18n="csvGroupLead">表計算ソフトで確認・集計できます。復元には使えません。</p>
           </div>
           <ul class="csv-actions">
