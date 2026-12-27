@@ -64,7 +64,7 @@ function harness({ language = 'en', initial = data(), raw, appVersion } = {}) {
   }
   const document = { body, documentElement: {}, querySelector: s => body.querySelector(s), querySelectorAll: s => body.querySelectorAll(s), getElementById: id => body.querySelector('#' + id), createElement: tag => new Element(tag), createElementNS: (_, tag) => new Element(tag), createTextNode: text => { const e = new Element('text'); e.textContent = text; return e; }, addEventListener() {}, get activeElement() { return active; } };
   const c = vm.createContext({ document, navigator: { language }, localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => { writes.push([k, v]); storage.set(k, v); }, removeItem: k => storage.delete(k) }, console, Blob, TextDecoder, Uint8Array, Intl, Date, atob, requestAnimationFrame: fn => fn(), clearTimeout: id => timers.delete(id), setTimeout: fn => { timers.set(++timerId, fn); return timerId; }, URL: { createObjectURL: b => { blobs.push(b); return 'blob:synthetic'; }, revokeObjectURL() {} } });
-  c.window = c; c.addEventListener = () => {}; c.confirm = () => true;
+  c.window = c; c.addEventListener = () => {}; c.removeEventListener = () => {}; c.confirm = () => true;
   const exposed = `globalThis.api={get state(){return state},get ui(){return returnState},get checkout(){return checkoutState},get storageControl(){return storageControl},render,renderReturn,renderOutstandingBoard,renderBorrowerSuggestions,updateCounts,parseStateEnvelope,restoreState,resetAllData,restoreBackupFile,commitReturn,undoEvent,borrowersWithOutstanding,checkedOutItemsForBorrower,backupEnvelope,persistState,exportOutstandingCsv,exportHistoryCsv,csvText,t};`;
   let executable = code.replace('__APP_CONFIG_JSON__', fs.readFileSync(path.join(root, 'app.config.json'), 'utf8')).replace('__BUILD_MANIFEST_JSON__', '{}').replace('__EMBEDDED_ASSET_BUNDLE_JSON__', '{}').replace(/\}\)\(\);\s*$/, exposed + '\n})();');
   if (appVersion) {
@@ -247,4 +247,16 @@ test('an inspection clearance blocks stale Undo only for an affected return', ()
   assert.equal(different.api.undoEvent('return-beta'),true,'clearing another item does not consume an unrelated Undo');
   assert.equal(different.api.state.items.find(i=>i.itemId===alpha.itemId).status,'available');
   assert.equal(different.api.state.items.find(i=>i.itemId===beta.itemId).currentCheckoutAt,stamp);
+});
+
+test('a stale tab cannot overwrite a newer board by saving, restoring or resetting', () => {
+  const h = harness();
+  const key = 'loan-board:state:v1';
+  const newer = JSON.stringify({...envelope(data()), savedAt:'2026-12-28T02:00:00Z'});
+  h.storage.set(key,newer);
+  assert.equal(h.api.persistState(),false);
+  assert.equal(h.get('#boardWarning').hidden,false);
+  assert.equal(h.api.restoreState(data()),false);
+  h.api.resetAllData();
+  assert.equal(h.storage.get(key),newer);
 });

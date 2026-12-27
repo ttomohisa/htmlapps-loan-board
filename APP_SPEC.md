@@ -4,7 +4,7 @@
 
 - **Name:** Loan Board / 貸出・返却ボード
 - **English helper:** Equipment Checkout & Return
-- **Version:** v1.1.1
+- **Version:** v1.1.2
 - **Status:** Stable Release
 - **Purpose:** 誰に何を貸していて、何がまだ返ってきていないかを1台の端末で管理する。
 - **Primary outcome:** **未返却 0** を明確に確認できること。
@@ -337,3 +337,7 @@ Item and borrower editors keep their header and actions outside the shrinkable f
 ## v1.1.1 — 操作要件
 
 見出しの階層を画面の構成に合わせ、見出し間を順に移動できるようにしました。バックアップを復元するときに、ファイル選択欄の用途が支援技術でもわかるようにしました。
+
+## v1.1.2 — 操作要件
+
+別のタブで貸出データが変更された場合は、自動保存や復元・初期化による上書きを止めます。この画面の編集内容は警告欄からJSONで保存できます。

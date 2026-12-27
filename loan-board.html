@@ -108,6 +108,9 @@
     .header-icon-button:hover { border-color: transparent; background: transparent; color: var(--text); }
     .header-icon-button:active { transform: none; opacity: .65; }
     .header-icon-button svg { width: 20px; height: 20px; }
+    .board-warning:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:0 0 12px; padding:12px; background:#fff6e4; color:#713400; border:1px solid #bb7737; border-radius:12px; overflow-wrap:anywhere; }
+    .board-warning span { flex:1 1 21em; }
+    .board-warning button { white-space:normal; height:auto; max-width:100%; }
     .main { max-width: 1180px; margin: 0 auto; padding: 18px 20px 48px; }
     .board-tools { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
     .local-badge {
@@ -740,6 +743,10 @@
   </header>
 
   <main class="main">
+    <div class="board-warning" id="boardWarning" hidden>
+      <span role="alert" data-i18n="boardChanged">別のタブで台帳が変更されたため、この画面からの保存を止めました。必要な内容をJSONで保存してから再読み込みしてください。</span>
+      <button class="button" type="button" id="saveDraftCopy" data-i18n="downloadBackup">JSONバックアップを保存</button>
+    </div>
     <!-- APP:BEGIN Loan Board workspace -->
     <div class="board-tools">
     <nav class="operation-nav" data-i18n-aria-label="quickNavLabel" aria-label="主要操作">
@@ -1178,7 +1185,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
           </details>
-        <div data-bk-info data-name="Loan Board" data-version="1.1.1" data-built="2026-12-27 13:52 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="Loan Board" data-version="1.1.2" data-built="2026-12-27 17:03 UTC" data-revision="" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-loan-board" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-loan-board</a></div>
           <div class="bk-actions">
@@ -1199,8 +1206,8 @@ SOFTWARE.</pre>
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Loan Board","nameJa":"貸出・返却ボード","slug":"loan-board","version":"1.1.1","description":"Manage equipment checkout, returns, outstanding items, history, autosave, backups, and CSV exports locally on one device.","descriptionJa":"備品の貸出・返却、未返却、履歴、自動保存、バックアップ、CSV出力を1台の端末内で管理する貸出・返却ボードです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-loan-board"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-27T13:52:56.1645784Z","app":{"name":"Loan Board","slug":"loan-board","version":"1.1.1"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Loan Board","nameJa":"貸出・返却ボード","slug":"loan-board","version":"1.1.2","description":"Manage equipment checkout, returns, outstanding items, history, autosave, backups, and CSV exports locally on one device.","descriptionJa":"備品の貸出・返却、未返却、履歴、自動保存、バックアップ、CSV出力を1台の端末内で管理する貸出・返却ボードです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-loan-board"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-27T17:03:41.1769097Z","app":{"name":"Loan Board","slug":"loan-board","version":"1.1.2"},"dependencies":[]};
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
       const assetByteCache = new Map();
@@ -1330,7 +1337,7 @@ SOFTWARE.</pre>
           helpReturn:'未返却ボードで貸出先を確認し、戻ってきた備品だけを返却します。',helpTitle:'使い方と注意事項',helpBasicsTitle:'基本操作',helpStep1:'「登録・管理」で備品を登録します。番号違いの同じ備品は一括登録できます。',helpStep2:'「貸出」で貸出先を選ぶか新しく入力し、渡す備品にチェックを付けて貸し出します。',helpStep3:'CSVは確認・集計用です。Loan Board全体を復元する場合はJSONバックアップを使用してください。',
           helpReturnSearch:'一部返却では備品名・カテゴリ・コードで検索できます。検索で隠れた選択も返却件数に含まれます。貸出先の変更やキャンセルで選択と検索を解除します。',helpArchivedLoans:'復元データのアーカイブ済み貸出先も、未返却があればボードと返却欄に表示されます。新たな貸出の候補には表示されません。',
           helpPrivacyTitle:'プライバシー',helpPrivacyBody: "入力内容、貸出状態、返却状態、操作履歴はブラウザー内で処理され、このアプリから外部サーバーへ送信されません。",helpNotesTitle:'現在の制限',helpNoteStorage:'自動保存はブラウザー内の保存領域を使います。サイトデータ削除やブラウザー設定などで消える場合があるため、重要なデータはJSONバックアップも保存してください。',helpNoteUndo:'Undoは履歴を削除せず、取り消しイベントを追加して状態を戻します。',helpNoteData:'電話番号や住所など、貸出管理に不要な個人情報は入力しないことを推奨します。',helpOffline:'配布用HTMLは単体で開けます。必要なコードはHTML内に含まれます。',
-          dataTitle:'データ管理',backupGroupTitle:'バックアップ / 復元',backupGroupLead:'備品・貸出先・履歴をまとめて保存します。',csvGroupTitle:'CSV出力',csvGroupLead:'表計算ソフトで確認・集計できます。復元には使えません。',exportOutstandingCsv:'未返却一覧CSV',exportHistoryCsv:'操作履歴CSV',exportItemsCsv:'備品一覧CSV',csvExported:'CSVを保存しました',downloadBackup:'JSONバックアップを保存',restoreBackup:'JSONバックアップから復元',resetData:'新しいボードにリセット',storageNote:'端末を替えたりサイトデータを消したりする前に、バックアップを保存してください。',storageReadyTitle:'自動保存は有効です',storageReadyBody:'変更はこのブラウザーに保存されます。',storageSavingTitle:'保存中…',storageSavingBody:'このブラウザーへ変更内容を保存しています。',storageSavedTitle:'このブラウザーに保存済み',storageSavedBody:'最終保存',storageUnavailableTitle:'自動保存を利用できません',storageUnavailableBody:'このブラウザーの保存領域へ書き込めません。JSONバックアップをご利用ください。',storageLoadErrorTitle:'保存データを読み込めませんでした',storageLoadErrorBody:'既存の自動保存データは上書きしていません。JSONバックアップから復元するか、新しいボードにリセットしてください。',restoredOnLoad:'前回の自動保存データを復元しました',backupSaved:'JSONバックアップを保存しました',backupInvalid:'このファイルはLoan Boardの有効なJSONバックアップではありません。',backupTooLarge:'バックアップファイルが大きすぎます。',restoreConfirm:'現在のボード全体をバックアップ内容で置き換えます。復元しますか？',replaceFailed:'新しい内容を保存できなかったため、ボードは変更していません。',restoreComplete:'JSONバックアップから復元しました',resetConfirm:'備品・貸出先・貸出セット・貸出状態・履歴をすべて削除して、新しいボードにしますか？',resetComplete:'新しいボードにリセットしました',selectedBackupFile:'選択したファイル',buildInfo:'アプリ情報',appVersion:'バージョン',appLicense:'本体ライセンス',licenseTextTitle:'ライセンス全文',builtAt:'生成日時',
+          boardChanged:'別のタブで台帳が変更されたため、この画面からの保存を止めました。必要な内容をJSONで保存してから再読み込みしてください。',boardConflict:'他のタブで更新されました',dataTitle:'データ管理',backupGroupTitle:'バックアップ / 復元',backupGroupLead:'備品・貸出先・履歴をまとめて保存します。',csvGroupTitle:'CSV出力',csvGroupLead:'表計算ソフトで確認・集計できます。復元には使えません。',exportOutstandingCsv:'未返却一覧CSV',exportHistoryCsv:'操作履歴CSV',exportItemsCsv:'備品一覧CSV',csvExported:'CSVを保存しました',downloadBackup:'JSONバックアップを保存',restoreBackup:'JSONバックアップから復元',resetData:'新しいボードにリセット',storageNote:'端末を替えたりサイトデータを消したりする前に、バックアップを保存してください。',storageReadyTitle:'自動保存は有効です',storageReadyBody:'変更はこのブラウザーに保存されます。',storageSavingTitle:'保存中…',storageSavingBody:'このブラウザーへ変更内容を保存しています。',storageSavedTitle:'このブラウザーに保存済み',storageSavedBody:'最終保存',storageUnavailableTitle:'自動保存を利用できません',storageUnavailableBody:'このブラウザーの保存領域へ書き込めません。JSONバックアップをご利用ください。',storageLoadErrorTitle:'保存データを読み込めませんでした',storageLoadErrorBody:'既存の自動保存データは上書きしていません。JSONバックアップから復元するか、新しいボードにリセットしてください。',restoredOnLoad:'前回の自動保存データを復元しました',backupSaved:'JSONバックアップを保存しました',backupInvalid:'このファイルはLoan Boardの有効なJSONバックアップではありません。',backupTooLarge:'バックアップファイルが大きすぎます。',restoreConfirm:'現在のボード全体をバックアップ内容で置き換えます。復元しますか？',replaceFailed:'新しい内容を保存できなかったため、ボードは変更していません。',restoreComplete:'JSONバックアップから復元しました',resetConfirm:'備品・貸出先・貸出セット・貸出状態・履歴をすべて削除して、新しいボードにしますか？',resetComplete:'新しいボードにリセットしました',selectedBackupFile:'選択したファイル',buildInfo:'アプリ情報',appVersion:'バージョン',appLicense:'本体ライセンス',licenseTextTitle:'ライセンス全文',builtAt:'生成日時',
         },
         en: {
           kitTitle:"Checkout kits", kitNameLabel:"Kit name", kitPlaceholder:"Filming kit", kitSave:"Save selected items as a kit", kitHint:"Select at least two items, then give the kit a name.", kitEmpty:"No kits saved yet.", kitApply:"Select this kit", kitDelete:"Delete kit", kitDeleteConfirm:"Delete this kit? Equipment and loan history will stay.", kitAdded:"Kit saved", kitDeleted:"Kit deleted", kitClear:"Clear kit selection", kitMissing:"Missing from the board", kitBlocked:"Some items are unavailable", kitSelection:"Selected kit", kitChooseManual:"Clear the kit selection to choose individual items.", kitTooLarge:"A kit can contain up to 500 items.", kitLimit:"You can save up to 200 kits.", kitDuplicate:"A kit with this name already exists.", needsInspection:"Needs inspection", inspectionMark:"Mark for inspection", inspectionHint:"These items are returned, but cannot be lent until inspected.", inspectionClear:"Mark as inspected", inspectionCleared:"Inspection cleared", inspectionLink:"Review items awaiting inspection", returnInspectionCount:"Returning for inspection", helpKits:"Save equipment you often lend together as a checkout kit. You can select it only when every item is available.", helpInspection:"If an item needs checking, mark it for inspection before recording the return. It cannot be lent until you mark it as inspected on the Board.",
@@ -1362,7 +1369,7 @@ SOFTWARE.</pre>
           helpReturn:'Find the borrower on the outstanding board, then return all or just the items they brought back.',helpTitle:'How to use & notes',helpBasicsTitle:'Basics',helpStep1:'Open Manage to add equipment. Use batch registration for a numbered set.',helpStep2:'Under Checkout, choose or create a borrower, select their items, and confirm the checkout.',helpStep3:'CSV is for review and analysis. Keep a copy of your equipment, borrowers and loans, including history.',
           helpReturnSearch:'In partial return, search equipment names, categories, or codes. Selected items hidden by search are still included in the return total. Changing borrower or cancelling clears the search and selection.',helpArchivedLoans:'Archived borrowers in restored data remain on the board and return list while they have outstanding loans. They are not offered for new checkouts.',
           helpPrivacyTitle:'Privacy',helpPrivacyBody: "Entries, loan state, return state, and operation history are processed in the browser and are not sent to an external server.",helpNotesTitle:'Current limitations',helpNoteStorage:'Autosave uses browser storage, which can be cleared by browser settings or become unavailable depending on how the file is opened. Keep JSON backups for important data.',helpNoteUndo:'Undo keeps the original history and adds an undo event while restoring state.',helpNoteData:'Avoid entering phone numbers, addresses, or other personal information that is unnecessary for lending.',helpOffline:'The distributable HTML opens by itself and includes the required code.',
-          dataTitle:'Data management',backupGroupTitle:'Backup / restore',backupGroupLead:'Keep a copy of your equipment, borrowers and loans, including history.',csvGroupTitle:'CSV export',csvGroupLead:'For use in spreadsheets. To restore the board, use the JSON backup.',exportOutstandingCsv:'Outstanding CSV',exportHistoryCsv:'Operation history CSV',exportItemsCsv:'Equipment CSV',csvExported:'CSV saved',downloadBackup:'Save JSON backup',restoreBackup:'Restore JSON backup',resetData:'Reset to a new board',storageNote:'Clearing site data removes browser saves. Keep a backup before changing devices.',storageReadyTitle:'Autosave is on',storageReadyBody:'Changes will be saved automatically in this browser.',storageSavingTitle:'Saving…',storageSavingBody:'Saving changes in this browser.',storageSavedTitle:'Saved in this browser',storageSavedBody:'Last saved',storageUnavailableTitle:'Autosave is unavailable',storageUnavailableBody:'This browser cannot write to its local storage. Use JSON backups instead.',storageLoadErrorTitle:'Saved data could not be loaded',storageLoadErrorBody:'The existing autosave data has not been overwritten. Restore a JSON backup or reset to a new board.',restoredOnLoad:'Restored the previous autosave data',backupSaved:'JSON backup saved',backupInvalid:'This file is not a valid Loan Board JSON backup.',backupTooLarge:'The backup file is too large.',restoreConfirm:'Replace the entire current board with this backup?',replaceFailed:'Could not save the replacement. Your current board has not changed.',restoreComplete:'Restored from JSON backup',resetConfirm:'Delete all equipment, borrowers, kits, loan state, and history and start a new board?',resetComplete:'Reset to a new board',selectedBackupFile:'Selected file',buildInfo:'About this app',appVersion:'Version',appLicense:'App license',licenseTextTitle:'Full license text',builtAt:'Built at',
+          boardChanged:'The board changed in another tab. Saving has stopped. Download a JSON backup of this tab before reloading.',boardConflict:'Board changed in another tab',dataTitle:'Data management',backupGroupTitle:'Backup / restore',backupGroupLead:'Keep a copy of your equipment, borrowers and loans, including history.',csvGroupTitle:'CSV export',csvGroupLead:'For use in spreadsheets. To restore the board, use the JSON backup.',exportOutstandingCsv:'Outstanding CSV',exportHistoryCsv:'Operation history CSV',exportItemsCsv:'Equipment CSV',csvExported:'CSV saved',downloadBackup:'Save JSON backup',restoreBackup:'Restore JSON backup',resetData:'Reset to a new board',storageNote:'Clearing site data removes browser saves. Keep a backup before changing devices.',storageReadyTitle:'Autosave is on',storageReadyBody:'Changes will be saved automatically in this browser.',storageSavingTitle:'Saving…',storageSavingBody:'Saving changes in this browser.',storageSavedTitle:'Saved in this browser',storageSavedBody:'Last saved',storageUnavailableTitle:'Autosave is unavailable',storageUnavailableBody:'This browser cannot write to its local storage. Use JSON backups instead.',storageLoadErrorTitle:'Saved data could not be loaded',storageLoadErrorBody:'The existing autosave data has not been overwritten. Restore a JSON backup or reset to a new board.',restoredOnLoad:'Restored the previous autosave data',backupSaved:'JSON backup saved',backupInvalid:'This file is not a valid Loan Board JSON backup.',backupTooLarge:'The backup file is too large.',restoreConfirm:'Replace the entire current board with this backup?',replaceFailed:'Could not save the replacement. Your current board has not changed.',restoreComplete:'Restored from JSON backup',resetConfirm:'Delete all equipment, borrowers, kits, loan state, and history and start a new board?',resetComplete:'Reset to a new board',selectedBackupFile:'Selected file',buildInfo:'About this app',appVersion:'Version',appLicense:'App license',licenseTextTitle:'Full license text',builtAt:'Built at',
         }
       };
 
@@ -1376,7 +1383,7 @@ SOFTWARE.</pre>
       const MAX_KITS=200, MAX_KIT_MEMBERS=500;
       const MAX_BACKUP_BYTES=10*1024*1024;
       let language=readLanguage();
-      const storageControl={mode:'ready',lastSavedAt:null,blocked:false,loaded:false};
+      const storageControl={mode:'ready',lastSavedAt:null,blocked:false,loaded:false,raw:null};
       let persistTimer=0, restoreGeneration=0;
       let state=loadInitialState();
       const checkoutState={selectedBorrowerId:null,selectedItemIds:new Set(),kitId:null};
@@ -1462,6 +1469,7 @@ SOFTWARE.</pre>
       function loadInitialState(){
         let raw;
         try{raw=localStorage.getItem(storageKey);}catch{storageControl.mode='unavailable';storageControl.blocked=true;return createInitialState();}
+        storageControl.raw=raw;
         if(raw===null)return createInitialState();
         try{
           const envelope=JSON.parse(raw),loaded=parseStateEnvelope(envelope,STORAGE_FORMAT);
@@ -1473,18 +1481,40 @@ SOFTWARE.</pre>
       function renderStorageStatus(){
         const root=$('#storageStatus');if(!root)return;
         const title=$('#storageStatusTitle'),body=$('#storageStatusBody');
-        root.classList.toggle('error',storageControl.mode==='unavailable'||storageControl.mode==='load-error');
+        root.classList.toggle('error',['unavailable','load-error','changed'].includes(storageControl.mode));
+        if(storageControl.mode==='changed'){title.textContent=t('boardConflict');body.textContent=t('boardChanged');return;}
         if(storageControl.mode==='saving'){title.textContent=t('storageSavingTitle');body.textContent=t('storageSavingBody');return;}
         if(storageControl.mode==='saved'){title.textContent=t('storageSavedTitle');body.textContent=t('storageSavedBody')+(storageControl.lastSavedAt?' · '+formatDateTime(storageControl.lastSavedAt):'');return;}
         if(storageControl.mode==='unavailable'){title.textContent=t('storageUnavailableTitle');body.textContent=t('storageUnavailableBody');return;}
         if(storageControl.mode==='load-error'){title.textContent=t('storageLoadErrorTitle');body.textContent=t('storageLoadErrorBody');return;}
         title.textContent=t('storageReadyTitle');body.textContent=t('storageReadyBody');
       }
+      function protectDraft(event) {
+        event.preventDefault();
+        event.returnValue=true;
+      }
+      function writeBoard(envelope){
+        const raw=JSON.stringify(envelope);
+        if(localStorage.getItem(storageKey)!==storageControl.raw){
+          storageControl.mode='changed';
+          storageControl.blocked=true;
+          $('#boardWarning').hidden=false;
+          window.addEventListener('beforeunload',protectDraft);
+          renderStorageStatus();
+          showToast(t('boardChanged'));
+          return false;
+        }
+        localStorage.setItem(storageKey,raw);
+        storageControl.raw=raw;
+        $('#boardWarning').hidden=true;
+        window.removeEventListener('beforeunload',protectDraft);
+        return true;
+      }
       function persistState(){
         clearTimeout(persistTimer);persistTimer=0;
         if(storageControl.blocked){renderStorageStatus();return false;}
         const savedAt=new Date().toISOString();
-        try{localStorage.setItem(storageKey,JSON.stringify(storageEnvelope(savedAt)));storageControl.mode='saved';storageControl.lastSavedAt=savedAt;renderStorageStatus();return true;}
+        try{if(!writeBoard(storageEnvelope(savedAt)))return false;storageControl.mode='saved';storageControl.lastSavedAt=savedAt;renderStorageStatus();return true;}
         catch{storageControl.mode='unavailable';storageControl.blocked=true;renderStorageStatus();return false;}
       }
       function schedulePersist(){
@@ -1546,7 +1576,7 @@ SOFTWARE.</pre>
       // Never drop the old board, its pending save, or the operator's selection to report a failed import.
       function restoreState(nextState){
         const savedAt=new Date().toISOString();
-        try{localStorage.setItem(storageKey,JSON.stringify(storageEnvelope(savedAt,nextState)));}
+        try{if(!writeBoard(storageEnvelope(savedAt,nextState)))return false;}
         catch{$('#replacementError').hidden=false;showToast(t('replaceFailed'));return false;}
         clearTimeout(persistTimer);persistTimer=0;
         state=nextState;clearUiSelections();storageControl.blocked=false;storageControl.mode='saved';storageControl.lastSavedAt=savedAt;
@@ -2002,6 +2032,7 @@ SOFTWARE.</pre>
       $('#historyList').addEventListener('click',event=>{const button=event.target.closest('[data-history-undo]');if(!button)return;undoEvent(button.dataset.historyUndo);});
 
       $('#downloadBackupButton').addEventListener('click',downloadJsonBackup);
+      $('#saveDraftCopy').addEventListener('click',downloadJsonBackup);
       $('#exportOutstandingCsvButton').addEventListener('click',exportOutstandingCsv);
       $('#exportHistoryCsvButton').addEventListener('click',exportHistoryCsv);
       $('#exportItemsCsvButton').addEventListener('click',exportItemsCsv);
